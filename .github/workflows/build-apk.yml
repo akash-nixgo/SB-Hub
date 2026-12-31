@@ -1,0 +1,134 @@
+
+
+
+YML icon
+build-apk
+name: Build SB Update Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Prepare Web App & Capacitor Project
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          cat << 'EOF' > package.json
+          {
+            "name": "sb-update",
+            "version": "2.0.0",
+            "private": true,
+            "dependencies": {
+              "@capacitor/core": "6.1.2",
+              "@capacitor/android": "6.1.2"
+            },
+            "devDependencies": {
+              "@capacitor/cli": "6.1.2"
+            }
+          }
+          EOF
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.studybridge.sbupdate",
+            "appName": "SB Update",
+            "webDir": "www",
+            "android": {
+              "allowMixedContent": true
+            }
+          }
+          EOF
+          npm install --no-audit --no-fund
+          npx cap add android
+
+      - name: Generate Android App Icons from icon.png
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-pil
+          python3 - << 'PY'
+          import os
+          from PIL import Image
+
+          src = "icon.png"
+          if os.path.exists(src):
+              im = Image.open(src).convert("RGBA")
+              sizes = {
+                  "mipmap-mdpi": 48,
+                  "mipmap-hdpi": 72,
+                  "mipmap-xhdpi": 96,
+                  "mipmap-xxhdpi": 144,
+                  "mipmap-xxxhdpi": 192,
+              }
+              res_dir = "android/app/src/main/res"
+              for folder, px in sizes.items():
+                  d = os.path.join(res_dir, folder)
+                  os.makedirs(d, exist_ok=True)
+                  resized = im.resize((px, px), Image.Resampling.LANCZOS)
+                  resized.save(os.path.join(d, "ic_launcher.png"))
+                  resized.save(os.path.join(d, "ic_launcher_round.png"))
+                  resized.save(os.path.join(d, "ic_launcher_foreground.png"))
+              anydpi_dir = os.path.join(res_dir, "mipmap-anydpi-v26")
+              if os.path.exists(anydpi_dir):
+                  for f in os.listdir(anydpi_dir):
+                      os.remove(os.path.join(anydpi_dir, f))
+          PY
+
+      - name: Configure Android Manifest & Theme Colors
+        run: |
+          python3 - << 'PY'
+          import os
+
+          manifest_path = "android/app/src/main/AndroidManifest.xml"
+          m = open(manifest_path, encoding="utf-8").read()
+          if "usesCleartextTraffic" not in m:
+              m = m.replace("<application", '<application android:usesCleartextTraffic="true"', 1)
+          open(manifest_path, "w", encoding="utf-8").write(m)
+
+          colors_path = "android/app/src/main/res/values/colors.xml"
+          os.makedirs(os.path.dirname(colors_path), exist_ok=True)
+          colors_xml = (
+              '<?xml version="1.0" encoding="utf-8"?>\n'
+              '<resources>\n'
+              '    <color name="colorPrimary">#D62828</color>\n'
+              '    <color name="colorPrimaryDark">#003049</color>\n'
+              '    <color name="colorAccent">#F77F00</color>\n'
+              '</resources>\n'
+          )
+          open(colors_path, "w", encoding="utf-8").write(colors_xml)
+          PY
+          npx cap sync android
+
+      - name: Build Ad-Free Installable APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../SB-Update-v2.0.apk
+
+      - name: Upload SB-Update-v2.0.apk Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SB-Update-APK
+          path: SB-Update-v2.0.apk
