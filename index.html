@@ -1,0 +1,4344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#D62828" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>SB Update — Study Bridge Daily File Updates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@500;600;700;800&family=Roboto+Slab:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Exact 5-Color User Palette */
+      --c-navy: #003049;
+      --c-navy-deep: #001f30;
+      --c-navy-dark: #001420;
+      --c-red: #D62828;
+      --c-orange: #F77F00;
+      --c-amber: #FCBF49;
+      --c-cream: #EAE2B7;
+
+      /* Active Theme Surfaces (Pure Crisp White Page Background) */
+      --bg-page: #FFFFFF;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F7F4E6;
+      --bg-elevated: #FFFFFF;
+      --text-main: #003049;
+      --text-sub: #355264;
+      --text-muted: #647C8B;
+      --border-soft: rgba(0, 48, 73, 0.12);
+      --border-strong: rgba(0, 48, 73, 0.22);
+      --shadow-card: 0 10px 28px -8px rgba(0, 48, 73, 0.14);
+      --shadow-float: 0 14px 36px -6px rgba(0, 48, 73, 0.34);
+
+      /* Role Colors */
+      --col-agent: #F77F00;
+      --col-student: #003049;
+      --col-issue: #D62828;
+
+      /* Typography */
+      --app-font: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      --logo-font: 'Montserrat', 'Inter', sans-serif;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    body.dark-mode {
+      --bg-page: #001522;
+      --bg-surface: #032234;
+      --bg-surface-soft: #062D44;
+      --bg-elevated: #093752;
+      --text-main: #FAF6E6;
+      --text-sub: #D6CEAD;
+      --text-muted: #9BB2C0;
+      --border-soft: rgba(234, 226, 183, 0.13);
+      --border-strong: rgba(252, 191, 73, 0.28);
+      --shadow-card: 0 12px 30px -8px rgba(0, 0, 0, 0.45);
+      --shadow-float: 0 16px 40px -6px rgba(0, 0, 0, 0.65);
+      --col-agent: #FCBF49;
+      --col-student: #EAE2B7;
+      --col-issue: #FF6B6B;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--app-font);
+      overflow-x: hidden;
+      transition: background 0.28s ease, color 0.28s ease;
+    }
+
+    /* Pure White Background in Light Mode (Glow only in Dark Mode) */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: none;
+    }
+    body.dark-mode::before {
+      background:
+        radial-gradient(circle at 88% 15%, rgba(247, 127, 0, 0.13), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(214, 40, 40, 0.10), transparent 45%);
+    }
+
+    /* App Shell */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 104px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ============================================================
+       CTSB + AONE DOUBLE-LAYERED SVG WAVE HEADER
+       ============================================================ */
+    .wave-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      color: #FFFFFF;
+      user-select: none;
+    }
+
+    .wave-header-inner {
+      position: relative;
+      background: linear-gradient(135deg, #D62828 0%, #F77F00 62%, #FCBF49 100%);
+      padding: max(14px, env(safe-area-inset-top)) 14px 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 82px;
+      overflow: hidden;
+    }
+
+    /* Subtle Palette Ambient Orbs in Header */
+    .wave-header-inner::before {
+      content: '';
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      right: -40px;
+      top: -70px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(234, 226, 183, 0.34), rgba(252, 191, 73, 0.16) 55%, transparent 72%);
+      pointer-events: none;
+    }
+    .wave-header-inner::after {
+      content: '';
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      left: 14%;
+      bottom: -80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 48, 73, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Edge-Docked Half-Pill Menu Button (CTSB Signature) */
+    .edge-menu-btn {
+      position: relative;
+      z-index: 3;
+      width: 48px;
+      height: 44px;
+      border: none;
+      border-radius: 0 999px 999px 0;
+      background: rgba(0, 48, 73, 0.28);
+      border-top: 1px solid rgba(255, 255, 255, 0.38);
+      border-right: 1px solid rgba(255, 255, 255, 0.38);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.38);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-right: 4px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .edge-menu-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Enlarged Centered SB Logo with 5 Scattered Animated Translucent Circles */
+    .brand-center {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 18px;
+      cursor: pointer;
+    }
+
+    .logo-orbit-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 16px;
+    }
+
+    .logo-orb {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.45;
+      filter: blur(0.2px);
+    }
+    .logo-orb.o1 {
+      background: #FCBF49;
+      top: -6px;
+      left: 0px;
+      animation: orbFloat1 5.2s ease-in-out infinite;
+    }
+    .logo-orb.o2 {
+      background: #F77F00;
+      top: -4px;
+      right: 2px;
+      animation: orbFloat2 6.0s ease-in-out infinite;
+    }
+    .logo-orb.o3 {
+      background: #D62828;
+      bottom: -5px;
+      left: 12px;
+      animation: orbFloat3 5.7s ease-in-out infinite;
+    }
+    .logo-orb.o4 {
+      background: #EAE2B7;
+      bottom: -4px;
+      right: 14px;
+      animation: orbFloat1 6.4s ease-in-out infinite reverse;
+    }
+    .logo-orb.o5 {
+      background: #FCBF49;
+      top: 50%;
+      left: 50%;
+      margin-top: -7px;
+      margin-left: -7px;
+      opacity: 0.22;
+      animation: orbPulse 4.6s ease-in-out infinite;
+    }
+
+    @keyframes orbFloat1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(7px, -5px) scale(1.18); }
+    }
+    @keyframes orbFloat2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-6px, 6px) scale(0.88); }
+    }
+    @keyframes orbFloat3 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(8px, 4px) scale(1.15); }
+    }
+    @keyframes orbPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.18; }
+      50% { transform: scale(2.1) rotate(180deg); opacity: 0.34; }
+    }
+
+    .brand-wordmark {
+      position: relative;
+      z-index: 2;
+      font-family: var(--logo-font);
+      font-size: clamp(18px, 5vw, 23px);
+      font-weight: 900;
+      letter-spacing: 0.07em;
+      line-height: 1;
+      white-space: nowrap;
+      color: #FFFFFF;
+      text-shadow: 0 2px 10px rgba(0, 48, 73, 0.24);
+    }
+
+    .brand-sub-row {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sync-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: rgba(234, 226, 183, 0.14);
+      border: 1px solid rgba(234, 226, 183, 0.28);
+      color: #EAE2B7;
+    }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FCBF49;
+      box-shadow: 0 0 8px #FCBF49;
+    }
+    .sync-chip.live .sync-dot {
+      background: #4ADE80;
+      box-shadow: 0 0 8px #4ADE80;
+    }
+    .sync-chip.syncing .sync-dot {
+      background: #F77F00;
+      animation: pulseDot 0.9s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.5; }
+    }
+
+    .header-right {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hdr-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      background: rgba(0, 48, 73, 0.22);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .hdr-icon-btn:active { transform: scale(0.92); }
+    .hdr-icon-btn.accent-btn {
+      background: #003049;
+      border-color: rgba(234, 226, 183, 0.55);
+      color: #EAE2B7;
+      box-shadow: 0 4px 14px rgba(0, 48, 73, 0.32);
+    }
+    .spinning {
+      animation: spin360 0.9s linear infinite;
+    }
+    @keyframes spin360 {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Double-Layered SVG Wave Bottom Edge */
+    .wave-svg-wrap {
+      position: relative;
+      height: 22px;
+      margin-top: -1px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .wave-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: 22px;
+    }
+
+    /* ============================================================
+       SWIPEABLE SEAMLESS WAVY-EDGE DRAWER (CTSB / AONE STYLE)
+       ============================================================ */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 20, 32, 0.56);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 95;
+      width: min(276px, 80vw);
+      transform: translateX(-112%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      pointer-events: none;
+    }
+    .side-drawer.open {
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    .drawer-body {
+      position: relative;
+      flex: 1;
+      background: linear-gradient(175deg, #D62828 0%, #D94E14 48%, #F77F00 100%);
+      color: #FFFFFF;
+      padding: max(22px, env(safe-area-inset-top)) 14px 26px 20px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .drawer-body::-webkit-scrollbar { display: none; }
+
+    /* Seamless Double-Layered Wavy Right Edge (No Straight Seam) */
+    .drawer-wave-edge {
+      width: 28px;
+      height: 100%;
+      margin-left: -2px;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+    .drawer-wave-edge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .drawer-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(234, 226, 183, 0.16);
+    }
+    .drawer-brand-title {
+      font-family: var(--logo-font);
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #FFFFFF;
+    }
+    .drawer-brand-sub {
+      font-size: 11px;
+      color: #EAE2B7;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .drawer-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(234, 226, 183, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #EAE2B7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .drawer-section-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #EAE2B7;
+      margin: 14px 0 6px 4px;
+      opacity: 0.92;
+    }
+
+    /* Boxless Clean White Navigation Text (CTSB Style) */
+    .drawer-nav-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-family: var(--app-font);
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 10px 8px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+    }
+    .drawer-nav-item:hover, .drawer-nav-item.active {
+      background: rgba(0, 48, 73, 0.26);
+      color: #EAE2B7;
+    }
+    .drawer-nav-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .drawer-nav-left svg {
+      color: #EAE2B7;
+      flex-shrink: 0;
+    }
+    .drawer-nav-item.active .drawer-nav-left svg {
+      color: #FCBF49;
+    }
+    .drawer-pill-count {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #003049;
+      color: #FFFFFF;
+    }
+    .drawer-pill-count.amber {
+      background: rgba(0, 48, 73, 0.28);
+      color: #EAE2B7;
+    }
+
+    .drawer-quick-statuses {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: 2px;
+    }
+
+    .drawer-footer-toggles {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(234, 226, 183, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ============================================================
+       MAIN CONTENT & TAB VIEWS
+       ============================================================ */
+    .main-content {
+      flex: 1;
+      padding: 6px 14px 20px;
+    }
+
+    .tab-view {
+      display: none;
+      animation: pageSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tab-view.active {
+      display: block;
+    }
+    @keyframes pageSlideIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Date & Quick Filter Bar */
+    .date-strip {
+      background: var(--bg-surface);
+      border: 1.5px solid rgba(252, 191, 73, 0.42);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .date-strip-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--c-orange);
+    }
+    .date-strip-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+    .date-strip-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .date-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .date-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(135deg, #003049, #084463);
+      color: #EAE2B7;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .date-btn.ghost {
+      background: var(--bg-surface-soft);
+      color: var(--text-main);
+      border-color: var(--border-soft);
+      padding: 8px 10px;
+    }
+    .hidden-date-input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    /* 3 Signature 5-Color KPI Cards (Animated Orb Motifs) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 14px 12px 13px;
+      color: #FFFFFF;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .kpi-card:active { transform: scale(0.96); }
+
+    .kpi-card.k-new {
+      background: linear-gradient(145deg, #003049 0%, #0A4A6B 100%);
+      color: #EAE2B7;
+      border: 1px solid rgba(252, 191, 73, 0.28);
+    }
+    .kpi-card.k-new .kpi-value {
+      color: #FFFFFF;
+    }
+    .kpi-card.k-total {
+      background: linear-gradient(145deg, #EAE2B7 0%, #FCBF49 100%);
+      color: #003049;
+      border: 1px solid rgba(0, 48, 73, 0.10);
+    }
+    .kpi-card.k-total .card-orb-bg {
+      background: rgba(255, 255, 255, 0.34);
+    }
+    .kpi-card.k-total .orb-b {
+      border-color: rgba(0, 48, 73, 0.22);
+      background: transparent;
+    }
+    .kpi-card.k-issue {
+      background: linear-gradient(145deg, #F77F00 0%, #D62828 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(252, 191, 73, 0.26);
+    }
+
+    /* Translucent Animated Decorative Orbs Inside Cards */
+    .card-orb-bg {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .kpi-card .orb-a {
+      width: 68px;
+      height: 68px;
+      right: -20px;
+      top: -22px;
+      animation: orbFloat1 6s ease-in-out infinite;
+    }
+    .kpi-card .orb-b {
+      width: 24px;
+      height: 24px;
+      right: 16px;
+      bottom: -8px;
+      border: 2px solid rgba(252, 191, 73, 0.35);
+      background: transparent;
+    }
+
+    .kpi-label {
+      position: relative;
+      z-index: 2;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.92;
+      display: block;
+    }
+    .kpi-value {
+      position: relative;
+      z-index: 2;
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.15;
+      margin: 5px 0 3px;
+      display: block;
+      letter-spacing: -0.02em;
+    }
+    .kpi-sub {
+      position: relative;
+      z-index: 2;
+      font-size: 10px;
+      opacity: 0.85;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Quick Action Strip (AONE / CTSB Style) */
+    .quick-actions-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .qa-pill {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 11px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      font-family: var(--app-font);
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 48, 73, 0.06);
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+    .qa-pill:active { transform: scale(0.95); }
+    .qa-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+    .qa-icon.c1 { background: #003049; color: #EAE2B7; }
+    .qa-icon.c2 { background: #F77F00; color: #FFFFFF; }
+    .qa-icon.c3 { background: #D62828; color: #FFFFFF; }
+    .qa-icon.c4 { background: #FCBF49; color: #003049; }
+
+    /* Section Containers */
+    .section-block {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 15px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .section-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #F77F00;
+      box-shadow: 0 0 0 3px rgba(247, 127, 0, 0.2);
+    }
+    .section-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 48, 73, 0.08);
+      color: var(--text-main);
+    }
+    body.dark-mode .section-badge {
+      background: rgba(252, 191, 73, 0.16);
+      color: #FCBF49;
+    }
+    .section-badge.red {
+      background: rgba(214, 40, 40, 0.14);
+      color: #D62828;
+    }
+    body.dark-mode .section-badge.red {
+      background: rgba(214, 40, 40, 0.30);
+      color: #FF8A8A;
+    }
+
+    /* ============================================================
+       19 STATUS CARDS — 5-COLOR RAINBOW-SHADE PROGRESSION (CTSB STYLE)
+       ============================================================ */
+    .status-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .status-list.compact {
+      gap: 5px;
+    }
+
+    .status-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: transform 0.16s ease, filter 0.18s ease;
+    }
+    .status-list.compact .status-card {
+      padding: 8px 12px;
+      border-radius: 12px;
+    }
+    .status-card:active {
+      transform: scale(0.985);
+    }
+    .status-card.zero-row {
+      opacity: 0.64;
+    }
+
+    .status-card .orb-s1 {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      right: 46px;
+      top: -24px;
+      background: rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+    .status-card .orb-s2 {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      left: 38%;
+      bottom: -8px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+    }
+
+    .status-left {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .status-rank {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.20);
+    }
+    .status-card.light-text-dark .status-rank {
+      background: rgba(0, 48, 73, 0.14);
+    }
+
+    .status-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .status-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .status-bar-track {
+      margin-top: 5px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+    }
+    .status-card.light-text-dark .status-bar-track {
+      background: rgba(0, 48, 73, 0.16);
+    }
+    .status-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .status-card.light-text-dark .status-bar-fill {
+      background: #003049;
+    }
+
+    .status-count-pill {
+      position: relative;
+      z-index: 2;
+      min-width: 38px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      background: rgba(0, 0, 0, 0.20);
+      flex-shrink: 0;
+    }
+    .status-card.light-text-dark .status-count-pill {
+      background: rgba(0, 48, 73, 0.15);
+    }
+
+    /* ============================================================
+       ISSUE CARDS & FILE DIRECTORY CARDS
+       ============================================================ */
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-surface-soft);
+      color: var(--text-sub);
+    }
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .legend-dot.agent { background: #F77F00; }
+    .legend-dot.student { background: #003049; }
+    body.dark-mode .legend-dot.student { background: #EAE2B7; }
+    .legend-dot.issue { background: #D62828; }
+
+    .issues-list, .files-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .issue-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid #D62828;
+      border-radius: 16px;
+      padding: 12px 13px;
+      transition: transform 0.15s ease;
+    }
+    .issue-card:active { transform: scale(0.99); }
+
+    .issue-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+    .issue-people {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .tag-agent {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #B45309;
+      background: rgba(247, 127, 0, 0.14);
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+    body.dark-mode .tag-agent {
+      color: #FCBF49;
+      background: rgba(252, 191, 73, 0.18);
+    }
+    .tag-student {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--col-student);
+    }
+    .tag-code {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-surface-soft);
+      color: var(--text-muted);
+    }
+    .issue-text-box {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.48;
+      color: #B91C1C;
+      background: rgba(214, 40, 40, 0.08);
+      padding: 8px 11px;
+      border-radius: 11px;
+    }
+    body.dark-mode .issue-text-box {
+      color: #FFA3A3;
+      background: rgba(214, 40, 40, 0.20);
+    }
+    .issue-text-box.no-remark {
+      color: var(--text-muted);
+      background: var(--bg-surface-soft);
+      font-style: italic;
+    }
+
+    /* Search & Filter Inputs */
+    .search-input, .text-input, .select-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-family: var(--app-font);
+      font-size: 13.5px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .search-input:focus, .text-input:focus, .select-input:focus {
+      border-color: #F77F00;
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 10px 0 4px;
+      scrollbar-width: none;
+    }
+    .filter-chips::-webkit-scrollbar { display: none; }
+    .chip-btn {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface-soft);
+      color: var(--text-sub);
+      font-family: var(--app-font);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip-btn.active {
+      background: #003049;
+      color: #FCBF49;
+      border-color: #003049;
+    }
+    body.dark-mode .chip-btn.active {
+      background: #F77F00;
+      color: #FFFFFF;
+      border-color: #F77F00;
+    }
+
+    /* Student Name-Only Box (All Student Files Tab) */
+    .student-name-box {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .student-name-box:hover {
+      border-color: #F77F00;
+      box-shadow: 0 6px 16px -6px rgba(0, 48, 73, 0.14);
+    }
+    .student-name-box:active {
+      transform: scale(0.985);
+    }
+    .student-box-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .student-box-arrow {
+      color: #F77F00;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .group-box {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .group-box:hover {
+      border-color: #F77F00;
+      box-shadow: 0 6px 16px -6px rgba(0, 48, 73, 0.14);
+    }
+    .group-box:active {
+      transform: scale(0.985);
+    }
+    .group-box-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      min-width: 0;
+    }
+    .group-box-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .group-count-pill {
+      font-size: 12px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #003049, #0A4A6B);
+      color: #EAE2B7;
+      min-width: 30px;
+      text-align: center;
+    }
+    body.dark-mode .group-count-pill {
+      background: linear-gradient(135deg, #F77F00, #FCBF49);
+      color: #003049;
+    }
+    .group-back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 13px;
+      background: var(--bg-surface-soft);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 8px;
+    }
+    .group-back-btn {
+      border: none;
+      background: #003049;
+      color: #EAE2B7;
+      font-family: var(--app-font);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .group-back-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      text-align: right;
+    }
+
+    .search-controls-row {
+      display: grid;
+      grid-template-columns: 126px 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .detail-kv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .detail-kv-item {
+      background: var(--bg-surface-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+    .detail-kv-item.full {
+      grid-column: 1 / -1;
+    }
+    .detail-kv-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      display: block;
+    }
+    .detail-kv-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 3px;
+      display: block;
+      word-break: break-word;
+    }
+
+    /* Student File Row Card (used in status modal) */
+    .file-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .file-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .file-student-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .file-status-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(0, 48, 73, 0.10);
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+    .file-status-tag.issue {
+      background: rgba(214, 40, 40, 0.15);
+      color: #D62828;
+    }
+    body.dark-mode .file-status-tag.issue {
+      background: rgba(214, 40, 40, 0.30);
+      color: #FF8A8A;
+    }
+    .file-card-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #003049 0%, #0D4B6B 100%);
+      color: #EAE2B7;
+      font-family: var(--app-font);
+      font-size: 13.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -6px rgba(0, 48, 73, 0.42);
+      transition: transform 0.16s ease;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      background: var(--bg-surface-soft);
+      color: var(--text-main);
+      font-family: var(--app-font);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+    .btn-secondary:active { transform: scale(0.98); }
+
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    /* Settings Controls */
+    .palette-showcase {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .swatch-box {
+      border-radius: 13px;
+      padding: 18px 4px 8px;
+      text-align: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .font-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .font-btn {
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .font-btn.active {
+      border-color: #F77F00;
+      background: rgba(247, 127, 0, 0.10);
+    }
+    .font-btn-name {
+      font-size: 13px;
+      font-weight: 700;
+      display: block;
+    }
+    .font-btn-sample {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .setting-row:last-child { border-bottom: none; }
+    .setting-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: block;
+    }
+    .setting-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      background: rgba(0, 48, 73, 0.22);
+      border-radius: 999px;
+      transition: 0.24s;
+    }
+    body.dark-mode .slider { background: rgba(234, 226, 183, 0.22); }
+    .slider::before {
+      content: '';
+      position: absolute;
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      transition: 0.24s;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+    }
+    .switch input:checked + .slider {
+      background: linear-gradient(135deg, #F77F00, #D62828);
+    }
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    .field-group { margin-bottom: 11px; }
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ============================================================
+       FLOATING PILL ICON-ONLY BOTTOM DOCK (CTSB / AONE STYLE)
+       ============================================================ */
+    .floating-dock-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+
+    .floating-dock {
+      pointer-events: auto;
+      background: rgba(0, 48, 73, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(252, 191, 73, 0.34);
+      border-radius: 999px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-float);
+    }
+
+    .dock-btn {
+      position: relative;
+      width: 48px;
+      height: 44px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(234, 226, 183, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.22s ease, color 0.22s ease, transform 0.16s ease;
+    }
+    .dock-btn:active { transform: scale(0.92); }
+    .dock-btn.active {
+      background: linear-gradient(135deg, #FCBF49, #F77F00);
+      color: #003049;
+      box-shadow: 0 6px 18px rgba(252, 191, 73, 0.42);
+    }
+    .dock-badge {
+      position: absolute;
+      top: 4px;
+      right: 5px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #D62828;
+      border: 1.5px solid #003049;
+      color: #FFFFFF;
+      font-size: 9.5px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .dock-badge.show { display: inline-flex; }
+
+    /* ============================================================
+       MODALS (PULL-DOWN / BOTTOM SHEET)
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 20, 32, 0.62);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border-radius: 26px 26px 0 0;
+      border-top: 2px solid #FCBF49;
+      padding: 10px 16px max(22px, env(safe-area-inset-bottom));
+      transform: translateY(36px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0);
+    }
+    .modal-grab {
+      width: 44px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 2px auto 12px;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface-soft);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .preview-img-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-soft);
+      background: #001420;
+      margin-bottom: 14px;
+    }
+    .preview-img-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 14px;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       AUTO-FIT FULL SCREEN SCREENSHOT OVERLAY
+       ============================================================ */
+    .fs-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #FFFFFF;
+      color: #003049;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+    }
+    body.dark-mode .fs-overlay {
+      background: #001522;
+      color: #FAF6E6;
+    }
+    .fs-overlay.open {
+      display: flex;
+    }
+
+    .fs-stage-outer {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .fs-report-card {
+      width: 100%;
+      max-width: 540px;
+      transform-origin: center center;
+      background: #FFFFFF;
+      border-radius: 18px;
+      border: 1.5px solid rgba(0, 48, 73, 0.12);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    body.dark-mode .fs-report-card {
+      background: #032234;
+      border-color: rgba(234, 226, 183, 0.18);
+    }
+
+    .fs-hdr {
+      background: linear-gradient(135deg, #D62828 0%, #F77F00 62%, #FCBF49 100%);
+      border-radius: 14px;
+      padding: 10px 12px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .fs-hdr-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .fs-sb-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #003049;
+      color: #EAE2B7;
+      font-family: var(--logo-font);
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .fs-hdr-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+    }
+    .fs-hdr-date {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #FFFDF5;
+      opacity: 0.94;
+      margin-top: 2px;
+    }
+    .fs-live-pill {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0, 48, 73, 0.34);
+      color: #FFFFFF;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .fs-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .fs-kpi {
+      border-radius: 12px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+    }
+    .fs-kpi.k1 { background: linear-gradient(135deg, #003049, #0A4A6B); color: #EAE2B7; }
+    .fs-kpi.k1 .fs-kpi-num { color: #FFFFFF; }
+    .fs-kpi.k2 { background: linear-gradient(135deg, #EAE2B7, #FCBF49); color: #003049; }
+    .fs-kpi.k3 { background: linear-gradient(135deg, #F77F00, #D62828); color: #FFFFFF; }
+    .fs-kpi-lbl {
+      font-size: 8.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.9;
+    }
+    .fs-kpi-num {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+
+    .fs-sec-box {
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 8px 9px;
+      background: var(--bg-surface);
+    }
+    .fs-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+    .fs-status-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+    }
+    .fs-st-item {
+      border-radius: 9px;
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .fs-st-lbl {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .fs-st-cnt {
+      font-weight: 900;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.18);
+      flex-shrink: 0;
+    }
+    .fs-st-item.dark-txt .fs-st-cnt {
+      background: rgba(0, 48, 73, 0.14);
+    }
+
+    .fs-issues-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .fs-issue-row {
+      border: 1px solid rgba(0, 48, 73, 0.10);
+      border-left: 3px solid #D62828;
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 10px;
+      line-height: 1.3;
+    }
+    body.dark-mode .fs-issue-row {
+      background: #062D44;
+      border-color: rgba(234, 226, 183, 0.14);
+      border-left: 3px solid #D62828;
+    }
+    .fs-issue-top {
+      font-weight: 800;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+    .fs-issue-agent { color: #C25900; }
+    body.dark-mode .fs-issue-agent { color: #FCBF49; }
+    .fs-issue-student { color: #003049; }
+    body.dark-mode .fs-issue-student { color: #EAE2B7; }
+    .fs-issue-remark {
+      color: #B91C1C;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    body.dark-mode .fs-issue-remark { color: #FFA3A3; }
+
+    /* Floating Auto-Hide Controls for Clean Screenshots */
+    .fs-controls {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      right: 12px;
+      z-index: 210;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.25s ease;
+    }
+    .fs-controls.faded {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .fs-ctrl-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(252, 191, 73, 0.5);
+      background: rgba(0, 48, 73, 0.90);
+      color: #EAE2B7;
+      font-family: var(--app-font);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      z-index: 120;
+      transform: translate(-50%, 16px);
+      background: #003049;
+      color: #EAE2B7;
+      border: 1px solid rgba(252, 191, 73, 0.5);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (min-width: 600px) {
+      .app-shell {
+        margin: 12px auto 0;
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0, 48, 73, 0.16);
+        border: 1px solid var(--border-soft);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- CTSB + AONE Double-Layered Wave Header -->
+    <header class="wave-header">
+      <div class="wave-header-inner">
+        <button class="edge-menu-btn" id="btnOpenDrawer" type="button" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="4" y1="7" x2="18" y2="7"></line>
+            <line x1="4" y1="12" x2="21" y2="12"></line>
+            <line x1="4" y1="17" x2="15" y2="17"></line>
+          </svg>
+        </button>
+
+        <div class="brand-center" id="brandHomeTap" title="Go to Updates">
+          <div class="logo-orbit-wrap">
+            <span class="logo-orb o1"></span>
+            <span class="logo-orb o2"></span>
+            <span class="logo-orb o3"></span>
+            <span class="logo-orb o4"></span>
+            <span class="logo-orb o5"></span>
+            <span class="brand-wordmark">SB UPDATE</span>
+          </div>
+          <div class="brand-sub-row">
+            <span class="sync-chip" id="syncChip">
+              <span class="sync-dot"></span>
+              <span id="syncChipText">Snapshot</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="hdr-icon-btn" id="btnSyncNow" type="button" title="Sync Google Sheet Now" aria-label="Sync Now">
+            <svg id="syncIconSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+              <path d="M16 16h5v5"></path>
+            </svg>
+          </button>
+          <button class="hdr-icon-btn accent-btn" id="btnHeaderExport" type="button" title="Export Daily Update PNG" aria-label="Export PNG">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Double-Layered Wave SVG -->
+      <div class="wave-svg-wrap" aria-hidden="true">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="hdrWaveGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#D62828"></stop>
+              <stop offset="62%" stop-color="#F77F00"></stop>
+              <stop offset="100%" stop-color="#FCBF49"></stop>
+            </linearGradient>
+          </defs>
+          <path d="M0,0 L1440,0 L1440,36 C1200,72 960,10 720,42 C480,74 240,14 0,48 Z" fill="rgba(234, 226, 183, 0.72)"></path>
+          <path d="M0,0 L1440,0 L1440,22 C1180,62 940,0 690,34 C440,68 200,8 0,36 Z" fill="url(#hdrWaveGrad)"></path>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Swipeable Seamless Wavy-Edge Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="side-drawer" id="sideDrawer" aria-label="Navigation Drawer">
+      <div class="drawer-body">
+        <div class="drawer-brand">
+          <div>
+            <div class="drawer-brand-title">SB UPDATE</div>
+            <div class="drawer-brand-sub">Study Bridge File Tracker</div>
+          </div>
+          <button class="drawer-close-btn" id="btnCloseDrawer" type="button" aria-label="Close menu">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="drawer-section-label">Navigation</div>
+        <button class="drawer-nav-item active" data-drawer-tab="viewUpdates" type="button">
+          <span class="drawer-nav-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+            <span>Daily Updates</span>
+          </span>
+          <span class="drawer-pill-count amber" id="drawerTotalCount">0</span>
+        </button>
+
+        <button class="drawer-nav-item" data-drawer-tab="viewFiles" type="button">
+          <span class="drawer-nav-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+            <span>All Student Files</span>
+          </span>
+        </button>
+
+        <button class="drawer-nav-item" data-drawer-tab="viewIssues" type="button">
+          <span class="drawer-nav-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <span>Reported Issues</span>
+          </span>
+          <span class="drawer-pill-count" id="drawerIssueCount">0</span>
+        </button>
+
+        <button class="drawer-nav-item" id="btnDrawerExport" type="button">
+          <span class="drawer-nav-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Export Daily Image</span>
+          </span>
+        </button>
+
+        <button class="drawer-nav-item" id="btnDrawerWhatsApp" type="button">
+          <span class="drawer-nav-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span>Copy WhatsApp Report</span>
+          </span>
+        </button>
+
+        <div class="drawer-section-label">Active Status Jump</div>
+        <div class="drawer-quick-statuses" id="drawerQuickStatuses"></div>
+
+        <div class="drawer-footer-toggles">
+          <button class="drawer-nav-item" id="btnDrawerDarkToggle" type="button">
+            <span class="drawer-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+              <span>Dark Mode</span>
+            </span>
+            <span class="drawer-pill-count amber" id="drawerDarkLabel">OFF</span>
+          </button>
+
+          <button class="drawer-nav-item" data-drawer-tab="viewSettings" type="button">
+            <span class="drawer-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              <span>Settings & Fonts</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Seamless Double-Layered Wavy Right Edge -->
+      <div class="drawer-wave-edge" aria-hidden="true">
+        <svg viewBox="0 0 36 800" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="drawerGradMain" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D62828"></stop>
+              <stop offset="48%" stop-color="#D94E14"></stop>
+              <stop offset="100%" stop-color="#F77F00"></stop>
+            </linearGradient>
+          </defs>
+          <path d="M0,0 L18,0 C34,110 8,210 24,330 C38,440 10,560 26,680 C34,740 20,780 14,800 L0,800 Z" fill="rgba(252, 191, 73, 0.62)"></path>
+          <path d="M0,0 L12,0 C28,120 4,230 20,350 C34,460 6,580 20,700 C26,750 14,785 10,800 L0,800 Z" fill="url(#drawerGradMain)"></path>
+        </svg>
+      </div>
+    </aside>
+
+    <!-- Main Views -->
+    <main class="main-content">
+      <!-- TAB 1: DAILY UPDATES -->
+      <section class="tab-view active" id="viewUpdates">
+        <!-- Date Bar -->
+        <div class="date-strip">
+          <div>
+            <div class="date-strip-label">Date of Taking Updates</div>
+            <div class="date-strip-val" id="liveDateDisplay">—</div>
+            <div class="date-strip-meta" id="lastSyncMeta">Connecting to Google Sheet…</div>
+          </div>
+          <div class="date-controls">
+            <button class="date-btn ghost" id="btnLatestDate" type="button" title="Jump to latest file entry date">Latest</button>
+            <label class="date-btn" for="datePickerInput">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>Date</span>
+              <input type="date" id="datePickerInput" class="hidden-date-input" aria-label="Select update date" />
+            </label>
+          </div>
+        </div>
+
+        <!-- 3 Palette KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card k-new" id="kpiNewCard" title="Tap to view new files on selected date">
+            <span class="card-orb-bg orb-a"></span>
+            <span class="card-orb-bg orb-b"></span>
+            <span class="kpi-label">New Entry</span>
+            <span class="kpi-value" id="kpiNewFiles">0</span>
+            <span class="kpi-sub" id="kpiNewSub">Selected date</span>
+          </div>
+
+          <div class="kpi-card k-total" id="kpiTotalCard" title="Tap to view all student files">
+            <span class="card-orb-bg orb-a"></span>
+            <span class="card-orb-bg orb-b"></span>
+            <span class="kpi-label">Total Files</span>
+            <span class="kpi-value" id="kpiTotalFiles">0</span>
+            <span class="kpi-sub">Active in sheet</span>
+          </div>
+
+          <div class="kpi-card k-issue" id="kpiIssueCard" title="Tap to view all reported issues">
+            <span class="card-orb-bg orb-a"></span>
+            <span class="card-orb-bg orb-b"></span>
+            <span class="kpi-label">Issues</span>
+            <span class="kpi-value" id="kpiIssueCount">0</span>
+            <span class="kpi-sub">Need action</span>
+          </div>
+        </div>
+
+        <!-- 4 Quick Action Cards (AONE/CTSB Style) -->
+        <div class="quick-actions-row">
+          <button class="qa-pill" id="qaExportImg" type="button">
+            <span class="qa-icon c1">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            </span>
+            <span>Daily PNG</span>
+          </button>
+
+          <button class="qa-pill" id="qaCopyWhatsApp" type="button">
+            <span class="qa-icon c2">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            </span>
+            <span>WA Report</span>
+          </button>
+
+          <button class="qa-pill" id="qaOpenIssues" type="button">
+            <span class="qa-icon c3">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            </span>
+            <span>Issues</span>
+          </button>
+
+          <button class="qa-pill" id="qaOpenFiles" type="button">
+            <span class="qa-icon c4">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
+            <span>Find File</span>
+          </button>
+        </div>
+
+        <!-- 19 Update Statuses (5-Color Rainbow-Shade Cards) -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-dot"></span>File Status Breakdown</h2>
+            <span class="section-badge" id="activeStatusBadge">19 Updates</span>
+          </div>
+          <div class="status-list" id="statusListContainer"></div>
+        </div>
+
+        <!-- Dashboard Issues Preview -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-dot" style="background:#D62828;box-shadow:0 0 0 3px rgba(214,40,40,0.2);"></span>Files Having Issues</h2>
+            <span class="section-badge red" id="dashboardIssueBadge">0 Issues</span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-pill"><span class="legend-dot agent"></span>Agent</span>
+            <span class="legend-pill"><span class="legend-dot student"></span>Student</span>
+            <span class="legend-pill"><span class="legend-dot issue"></span>Issue (Col M)</span>
+          </div>
+          <div class="issues-list" id="dashboardIssuesList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ALL STUDENT FILES -->
+      <section class="tab-view" id="viewFiles">
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-dot"></span>All Student Files</h2>
+            <span class="section-badge" id="filesCountBadge">0 Files</span>
+          </div>
+          <div class="search-controls-row">
+            <select id="fileSearchBy" class="select-input" style="padding:10px 8px;font-size:12.5px;" aria-label="Search by category">
+              <option value="all">Search: All</option>
+              <option value="student">Student</option>
+              <option value="agent">Agent</option>
+              <option value="university">University</option>
+              <option value="programme">Programme</option>
+              <option value="update">Update</option>
+              <option value="referTo">Refer To</option>
+            </select>
+            <input type="text" id="fileSearchInput" class="search-input" placeholder="Type to search…" />
+          </div>
+          <div class="filter-chips" id="fileFilterChips"></div>
+          <div class="files-list" id="allFilesList" style="margin-top: 10px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: REPORTED ISSUES -->
+      <section class="tab-view" id="viewIssues">
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-dot" style="background:#D62828;"></span>All Reported Issues</h2>
+            <span class="section-badge red" id="issuesTabBadge">0 Issues</span>
+          </div>
+          <input type="text" id="issueSearchInput" class="search-input" placeholder="Search by Agent, Student, University, or Issue…" />
+          <div class="legend-row" style="margin-top: 10px;">
+            <span class="legend-pill"><span class="legend-dot agent"></span>Agent (Col C)</span>
+            <span class="legend-pill"><span class="legend-dot student"></span>Student (Col D)</span>
+            <span class="legend-pill"><span class="legend-dot issue"></span>Issue (Col M)</span>
+          </div>
+          <div class="issues-list" id="fullIssuesList"></div>
+          <div class="btn-row-2" style="margin-top: 14px;">
+            <button class="btn-secondary" id="btnCopyIssuesText" type="button">Copy Issues</button>
+            <button class="btn-primary" id="btnCopyFullWa" type="button">Full WA Update</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SETTINGS & FONTS -->
+      <section class="tab-view" id="viewSettings">
+        <!-- Display & Font Preferences -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-dot"></span>Display & Preferences</h2>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <span class="setting-label">App Font Style</span>
+              <span class="setting-desc">Choose from 8 available fonts</span>
+            </div>
+            <select id="selectFontFamily" class="select-input" style="width: 168px; padding: 8px 10px;" aria-label="App Font Style"></select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <span class="setting-label">Dark Mode (Deep Navy)</span>
+              <span class="setting-desc">Switch white background to midnight #003049</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggleDarkMode" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <span class="setting-label">Compact Status Cards</span>
+              <span class="setting-desc">Tighter spacing to view more statuses at once</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggleCompactMode" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <span class="setting-label">Include Zero Counts in PNG</span>
+              <span class="setting-desc">Show all 19 statuses in exported daily image</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggleZeroInImage" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Google Sheet Live Sync Config -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-dot" style="background:#003049;"></span>Google Sheet Live Sync</h2>
+            <span class="section-badge" id="settingsSyncStatus">Snapshot</span>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <span class="setting-label">Auto Live Sync</span>
+              <span class="setting-desc">Automatically pull latest sheet changes</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggleAutoSync" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <span class="setting-label">Sync Interval</span>
+              <span class="setting-desc">Polling frequency when online</span>
+            </div>
+            <select id="selectSyncInterval" class="select-input" style="width: 118px; padding: 8px 10px;">
+              <option value="15000">15 sec</option>
+              <option value="30000" selected>30 sec</option>
+              <option value="60000">1 min</option>
+              <option value="300000">5 min</option>
+            </select>
+          </div>
+
+          <div style="margin-top: 14px;">
+            <div class="field-group">
+              <label class="field-label" for="inputSheetUrl">Google Sheet Link or ID</label>
+              <input type="text" id="inputSheetUrl" class="text-input" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inputSheetTab">Sheet Tab Name</label>
+              <input type="text" id="inputSheetTab" class="text-input" value="Sheet1" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inputAppsScriptUrl">2-Way Edit Sync URL (Google Apps Script Web App)</label>
+              <input type="text" id="inputAppsScriptUrl" class="text-input" placeholder="https://script.google.com/macros/s/.../exec" />
+            </div>
+            <div class="btn-row-2">
+              <button class="btn-primary" id="btnSaveSheetConfig" type="button">Save & Sync</button>
+              <button class="btn-secondary" id="btnCopyAppsScript" type="button">Copy Sync Script</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Pill Icon-Only Bottom Dock -->
+    <div class="floating-dock-wrap">
+      <nav class="floating-dock" aria-label="Bottom Navigation">
+        <button class="dock-btn active" data-tab="viewUpdates" type="button" title="Daily Updates" aria-label="Daily Updates">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+        </button>
+
+        <button class="dock-btn" data-tab="viewFiles" type="button" title="All Student Files" aria-label="All Student Files">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="13" y2="17"></line>
+          </svg>
+        </button>
+
+        <button class="dock-btn" data-tab="viewIssues" type="button" title="Reported Issues" aria-label="Reported Issues">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span class="dock-badge" id="dockIssueBadge">0</span>
+        </button>
+
+        <button class="dock-btn" id="btnDockExport" type="button" title="Daily Update Image" aria-label="Export Image">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </button>
+
+        <button class="dock-btn" data-tab="viewSettings" type="button" title="Settings" aria-label="Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Detail Modal (Status or New Entries) -->
+    <div class="modal-backdrop" id="detailModal">
+      <div class="modal-sheet">
+        <div class="modal-grab"></div>
+        <div class="modal-header">
+          <h3 class="modal-title" id="detailModalTitle">Status Details</h3>
+          <button class="modal-close" id="btnCloseDetailModal" type="button" aria-label="Close">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div id="detailModalBody"></div>
+      </div>
+    </div>
+
+    <!-- Daily Update PNG Export Modal -->
+    <div class="modal-backdrop" id="exportModal">
+      <div class="modal-sheet">
+        <div class="modal-grab"></div>
+        <div class="modal-header">
+          <h3 class="modal-title">Daily Update Image</h3>
+          <button class="modal-close" id="btnCloseExportModal" type="button" aria-label="Close">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="preview-img-wrap">
+          <img id="exportPreviewImg" alt="SB Update Daily Report Preview" />
+        </div>
+        <div class="btn-row-2" style="margin-bottom: 9px;">
+          <button class="btn-primary" id="btnCopyPng" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span>Copy Image</span>
+          </button>
+          <button class="btn-secondary" id="btnOpenFullScreen" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+            <span>Full Screen</span>
+          </button>
+        </div>
+        <div class="btn-row-2">
+          <button class="btn-secondary" id="btnSharePng" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            <span>Share Image</span>
+          </button>
+          <button class="btn-secondary" id="btnDownloadPng" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download PNG</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auto-Fit Full Screen Screenshot View -->
+    <div class="fs-overlay" id="fsOverlay" aria-label="Full Screen Daily Report">
+      <div class="fs-controls" id="fsControls">
+        <button class="fs-ctrl-btn" id="btnFsToggleZero" type="button">Active Only</button>
+        <button class="fs-ctrl-btn" id="btnCloseFs" type="button" aria-label="Close Full Screen">✕ Close</button>
+      </div>
+      <div class="fs-stage-outer" id="fsStageOuter">
+        <div class="fs-report-card" id="fsReportCard"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toastEl"></div>
+  </div>
+
+  <script>
+    (() => {
+      const DEFAULT_SHEET_ID = '1GizGCtFt0TITvT9A6tFD2vGj0ZrCWp-tZ0Ids9NluFU';
+      const DEFAULT_SHEET_TAB = 'Sheet1';
+      const STORAGE_KEY = 'sb_update_ctsb_v2';
+
+      // All 19 canonical Update statuses from Column K
+      const CANONICAL_STATUSES = [
+        { label: 'Offer Letter Received', aliases: ['offer letter received'] },
+        { label: 'EMGS Received', aliases: ['emgs received'] },
+        { label: 'EMGS Paid', aliases: ['emgs paid'] },
+        { label: 'EMGS 5 Percent', aliases: ['emgs 5 percent', 'emgs 5%'] },
+        { label: 'EMGS 15 Percent', aliases: ['emgs 15 percent', 'emgs 15%'] },
+        { label: 'EMGS 32 Percent', aliases: ['emgs 32 percent', 'emgs 32%'] },
+        { label: 'EMGS 35 Percent', aliases: ['emgs 35 percent', 'emgs 35%'] },
+        { label: 'EMGS 70 Percent', aliases: ['emgs 70 percent', 'emgs 70%'] },
+        { label: 'Apply For Visa', aliases: ['apply for visaa', 'apply for visa'] },
+        { label: 'Arrived', aliases: ['arrived'] },
+        { label: 'Visa Rejected', aliases: ['vissa rejected', 'visa rejected'] },
+        { label: 'Cancel', aliases: ['cancel', 'cancelled', 'canceled'] },
+        { label: 'Applied', aliases: ['applied'] },
+        { label: 'Yet Not Applied', aliases: ['yet not applied', 'not yet applied'] },
+        { label: 'Purchase Ticket', aliases: ['purchase ticket'] },
+        { label: 'File Received', aliases: ['file received'] },
+        { label: 'Visa Approved', aliases: ['vissa approved', 'visa approved'] },
+        { label: 'Unofficial Offer Letter', aliases: ['unoffocial offer letter', 'unofficial offer letter'] },
+        { label: 'Have Issue', aliases: ['have issue', 'have issues'] }
+      ];
+
+      // 8 Font Choices (CTSB / MYL Standard)
+      const FONTS = [
+        { key: 'Plus Jakarta Sans', label: 'Plus Jakarta Sans', sample: 'Modern & Crisp' },
+        { key: 'Inter', label: 'Inter', sample: 'Clean UI Default' },
+        { key: 'Poppins', label: 'Poppins', sample: 'Geometric Friendly' },
+        { key: 'Montserrat', label: 'Montserrat', sample: 'Bold Executive' },
+        { key: 'Nunito', label: 'Nunito', sample: 'Soft Rounded' },
+        { key: 'Hind Siliguri', label: 'Hind Siliguri', sample: 'Bangla + English' },
+        { key: 'Playfair Display', label: 'Playfair Display', sample: 'Editorial Serif' },
+        { key: 'Roboto Slab', label: 'Roboto Slab', sample: 'Structured Slab' }
+      ];
+
+      // Clean Non-Muddy 5-Color Shade Progression (Semantic Crimson for Alerts, Navy -> Orange -> Amber -> Cream Flow)
+      const CLEAN_STATUS_SHADES = [
+        { c1: '#003049', c2: '#073F5C', dark: false },
+        { c1: '#084361', c2: '#105375', dark: false },
+        { c1: '#125678', c2: '#1B688E', dark: false },
+        { c1: '#D96600', c2: '#F77F00', dark: false },
+        { c1: '#F77F00', c2: '#FA9419', dark: false },
+        { c1: '#F99316', c2: '#FBAA32', dark: false },
+        { c1: '#FBA82E', c2: '#FCBF49', dark: true },
+        { c1: '#FCBF49', c2: '#F7CA63', dark: true },
+        { c1: '#F6CB69', c2: '#F0D584', dark: true },
+        { c1: '#EFE0A6', c2: '#EAE2B7', dark: true }
+      ];
+
+      function getStatusCardStyle(idx, total, label) {
+        // Semantic Alert Lock: Issue / Rejected / Cancel statuses use #D62828 Crimson
+        if (label === 'Have Issue' || label === 'Visa Rejected' || label === 'Cancel') {
+          return {
+            bg: 'linear-gradient(135deg, #D62828 0%, #B31D1D 100%)',
+            flatHex: '#D62828',
+            text: '#FFFFFF',
+            darkText: false
+          };
+        }
+        const denom = Math.max(1, total - 1);
+        const shadeIdx = Math.min(CLEAN_STATUS_SHADES.length - 1, Math.round((idx / denom) * (CLEAN_STATUS_SHADES.length - 1)));
+        const sh = CLEAN_STATUS_SHADES[shadeIdx];
+        return {
+          bg: `linear-gradient(135deg, ${sh.c1} 0%, ${sh.c2} 100%)`,
+          flatHex: sh.c1,
+          text: sh.dark ? '#003049' : '#FFFFFF',
+          darkText: sh.dark
+        };
+      }
+
+      // Verified initial snapshot from "Student File Update- Dec 26" (Sheet1)
+      const INITIAL_SNAPSHOT = [
+        { no: '1', date: '2-12-26', agent: 'Rajib-CareerTalk', student: 'Abu Sayem Rafat', code: 'CTSB-D001', university: 'MAIC', update: 'Offer Letter Received', issue: '' },
+        { no: '2', date: '3-12-26', agent: 'Shah Jalal', student: 'Md Mahadi Hasan', code: 'CTSB-D002', university: 'MMU', update: 'Applied', issue: '' },
+        { no: '3', date: '3-12-26', agent: 'Abir- Taylors University', student: 'Kinza Manahil', code: 'CTSB-D003', university: 'MAHSA', update: 'EMGS Paid', issue: '' },
+        { no: '4', date: '7-12-26', agent: 'Jasim', student: 'Abu Hena Mohammad', code: 'CTSB-D004', university: 'MMU', update: 'Applied', issue: '' },
+        { no: '5', date: '7-12-26', agent: 'Tahsin', student: 'Abdul Mutaleb', code: 'CTSB-D005', university: 'City', update: 'EMGS Received', issue: '' },
+        { no: '6', date: '7-12-26', agent: 'Abid', student: 'Abu Ubaid', code: 'CTSB-D006', university: 'MAIC', update: 'Offer Letter Received', issue: '' },
+        { no: '7', date: '7-12-26', agent: 'Abid', student: 'Md Fuhad kanon', code: 'CTSB-D007', university: 'MAIC', update: 'EMGS Paid', issue: '' },
+        { no: '8', date: '7-12-26', agent: 'Khokon - MAMUN', student: 'Rokeya Akter', code: 'CTSB-D008', university: 'Lincoln', update: 'Have Issue', issue: 'Need to send mail by student that she will send original certificate & transcript' },
+        { no: '9', date: '7-12-26', agent: 'Khokon- MAMUN', student: 'Md Mizan', code: 'CTSB-D009', university: 'Lincoln', update: 'Offer Letter Received', issue: '' },
+        { no: '10', date: '9-12-26', agent: 'Tahsin', student: 'Israt Jahan Ani', code: 'CTSB-D010', university: 'Lincoln', update: 'Have Issue', issue: '' },
+        { no: '11', date: '10-12-26', agent: 'Toufiq Siam- Journey Exp', student: 'Riaz', code: 'CTSB-D011', university: 'Lincoln', update: 'Offer Letter Received', issue: '' },
+        { no: '12', date: '10-12-26', agent: 'Toufiq Siam- Journey Exp', student: 'Arif Hemel', code: 'CTSB-D012', university: 'Lincoln', update: 'Have Issue', issue: 'Fathers name error' },
+        { no: '13', date: '10-12-26', agent: 'Selim', student: 'Islam Md Rafikul', code: 'CTSB-D013', university: 'MAIC', update: 'Unoffocial offer letter', issue: '' },
+        { no: '14', date: '12-12-26', agent: 'Akash CT', student: 'Fatema', code: 'CTSB-D014', university: 'Alpha', update: 'Have Issue', issue: 'CV , Research Proposal' },
+        { no: '15', date: '12-12-26', agent: 'Shah Jalal', student: '', code: 'CTSB-D015', university: '', update: '', issue: '' },
+        { no: '16', date: '15-12-26', agent: 'Abu Baker Mojumdar', student: '', code: 'CTSB-D016', university: '', update: '', issue: '' },
+        { no: '17', date: '15-12-26', agent: 'Mehedi DU', student: '', code: 'CTSB-D017', university: '', update: '', issue: '' },
+        { no: '18', date: '15-12-26', agent: 'Munim', student: '', code: 'CTSB-D018', university: '', update: '', issue: '' },
+        { no: '19', date: '15-12-26', agent: 'Tahsin', student: 'Uniten', code: '', university: '', update: '', issue: '' }
+      ];
+
+      function getTodayIso() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      const state = {
+        rows: INITIAL_SNAPSHOT.slice(),
+        selectedDateIso: getTodayIso(),
+        activeTab: 'viewUpdates',
+        darkMode: false,
+        fontFamily: 'Plus Jakarta Sans',
+        autoSync: true,
+        syncIntervalMs: 30000,
+        compactMode: false,
+        includeZeroInImage: true,
+        sheetId: DEFAULT_SHEET_ID,
+        sheetTab: DEFAULT_SHEET_TAB,
+        appsScriptUrl: '',
+        localEdits: {},
+        syncMode: 'snapshot',
+        lastSyncedAt: null,
+        issueSearch: '',
+        fileSearch: '',
+        fileSearchBy: 'all',
+        fileSelectedGroup: null,
+        fileFilter: 'ALL',
+        lastRenderedFiles: [],
+        lastRenderedGroupTitle: '',
+        lastExportDataUrl: null,
+        pollTimer: null
+      };
+
+      function loadPrefs() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const p = JSON.parse(raw);
+          if (typeof p.darkMode === 'boolean') state.darkMode = p.darkMode;
+          if (p.fontFamily) state.fontFamily = p.fontFamily;
+          if (typeof p.autoSync === 'boolean') state.autoSync = p.autoSync;
+          if (p.syncIntervalMs) state.syncIntervalMs = Number(p.syncIntervalMs) || 30000;
+          if (typeof p.compactMode === 'boolean') state.compactMode = p.compactMode;
+          if (typeof p.includeZeroInImage === 'boolean') state.includeZeroInImage = p.includeZeroInImage;
+          if (p.sheetId) state.sheetId = p.sheetId;
+          if (p.sheetTab) state.sheetTab = p.sheetTab;
+          if (p.appsScriptUrl) state.appsScriptUrl = p.appsScriptUrl;
+          if (p.localEdits && typeof p.localEdits === 'object') state.localEdits = p.localEdits;
+        } catch (e) {}
+      }
+
+      function savePrefs() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            darkMode: state.darkMode,
+            fontFamily: state.fontFamily,
+            autoSync: state.autoSync,
+            syncIntervalMs: state.syncIntervalMs,
+            compactMode: state.compactMode,
+            includeZeroInImage: state.includeZeroInImage,
+            sheetId: state.sheetId,
+            sheetTab: state.sheetTab,
+            appsScriptUrl: state.appsScriptUrl,
+            localEdits: state.localEdits
+          }));
+        } catch (e) {}
+      }
+
+      function getRowKey(r, idx) {
+        return (r.code && r.code.trim()) || (r.no && r.no.trim()) || ('row_' + idx);
+      }
+
+      function applyLocalEditsToRows(rows) {
+        return rows.map((r, idx) => {
+          const key = getRowKey(r, idx);
+          const edit = state.localEdits[key];
+          return edit ? Object.assign({}, r, edit) : r;
+        });
+      }
+
+      function extractSheetId(input) {
+        const trimmed = (input || '').trim();
+        const match = trimmed.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+        if (match && match[1]) return match[1];
+        if (/^[a-zA-Z0-9-_]{20,}$/.test(trimmed)) return trimmed;
+        return DEFAULT_SHEET_ID;
+      }
+
+      function parseDateToIso(val) {
+        if (!val) return '';
+        const s = String(val).trim();
+        if (!s) return '';
+
+        // Google GViz Date(YYYY,M,D)
+        const gvizMatch = s.match(/^Date\((\d{4}),\s*(\d{1,2}),\s*(\d{1,2})\)/i);
+        if (gvizMatch) {
+          const y = Number(gvizMatch[1]);
+          const m = Number(gvizMatch[2]) + 1;
+          const d = Number(gvizMatch[3]);
+          return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        }
+
+        // YYYY-MM-DD
+        const isoMatch = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+        if (isoMatch) {
+          return `${isoMatch[1]}-${String(Number(isoMatch[2])).padStart(2, '0')}-${String(Number(isoMatch[3])).padStart(2, '0')}`;
+        }
+
+        // D-M-YY or DD/MM/YYYY
+        const dmyMatch = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})$/);
+        if (dmyMatch) {
+          const d = Number(dmyMatch[1]);
+          const m = Number(dmyMatch[2]);
+          let y = Number(dmyMatch[3]);
+          if (y < 100) y += 2000;
+          if (m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+            return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          }
+        }
+
+        // Natural Date fallback
+        const parsed = new Date(s);
+        if (!isNaN(parsed.getTime())) {
+          return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, '0')}-${String(parsed.getDate()).padStart(2, '0')}`;
+        }
+        return '';
+      }
+
+      function formatHumanDate(iso) {
+        const parts = (iso || getTodayIso()).split('-').map(Number);
+        const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+        return dt.toLocaleDateString('en-GB', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+      }
+
+      function normalizeStatus(raw) {
+        const clean = String(raw || '').replace(/\s+/g, ' ').trim();
+        if (!clean) return '';
+        const lower = clean.toLowerCase();
+        if (lower === 'update' || lower === 'refer to' || lower === 'status') return '';
+        for (const item of CANONICAL_STATUSES) {
+          if (item.label.toLowerCase() === lower || item.aliases.includes(lower)) {
+            return item.label;
+          }
+        }
+        // Preserve any new custom status added in Google Sheet Column K instead of dropping it
+        return clean;
+      }
+
+      function computeMetrics() {
+        const validRows = state.rows.filter(r =>
+          (r.date && r.date.trim()) ||
+          (r.agent && r.agent.trim()) ||
+          (r.student && r.student.trim()) ||
+          (r.code && r.code.trim()) ||
+          (r.update && r.update.trim())
+        );
+
+        const newFileRows = validRows.filter(r => parseDateToIso(r.date) === state.selectedDateIso);
+
+        // Find latest date available in sheet
+        let latestDateIso = '';
+        for (const r of validRows) {
+          const iso = parseDateToIso(r.date);
+          if (iso && iso > latestDateIso) latestDateIso = iso;
+        }
+
+        const countMap = new Map();
+        const rowsByStatus = new Map();
+        for (const item of CANONICAL_STATUSES) {
+          countMap.set(item.label, 0);
+          rowsByStatus.set(item.label, []);
+        }
+
+        for (const r of validRows) {
+          const st = normalizeStatus(r.update);
+          if (!st) continue;
+          if (!countMap.has(st)) {
+            countMap.set(st, 0);
+            rowsByStatus.set(st, []);
+          }
+          countMap.set(st, countMap.get(st) + 1);
+          rowsByStatus.get(st).push(r);
+        }
+
+        const sortedStatuses = Array.from(countMap.entries())
+          .map(([label, count]) => ({ label, count, rows: rowsByStatus.get(label) || [] }))
+          .sort((a, b) => {
+            if (b.count !== a.count) return b.count - a.count;
+            return a.label.localeCompare(b.label);
+          });
+
+        // Capture both Column M remarks AND rows explicitly marked "Have Issue"
+        const issueRows = validRows.filter(r =>
+          (r.issue && r.issue.trim().length > 0) ||
+          normalizeStatus(r.update) === 'Have Issue'
+        );
+
+        return {
+          validRows,
+          totalFiles: validRows.length,
+          newFilesCount: newFileRows.length,
+          newFileRows,
+          latestDateIso,
+          sortedStatuses,
+          issueRows
+        };
+      }
+
+      // Parse GViz table strictly by column letters A..M (including Programme G & Refer To L)
+      function parseGvizTable(table) {
+        if (!table || !Array.isArray(table.rows)) return [];
+        const colMap = {};
+        if (Array.isArray(table.cols)) {
+          table.cols.forEach((col, i) => {
+            if (col && col.id) colMap[String(col.id).toUpperCase()] = i;
+          });
+        }
+        const idxA = colMap['A'] !== undefined ? colMap['A'] : 0;
+        const idxB = colMap['B'] !== undefined ? colMap['B'] : 1;
+        const idxC = colMap['C'] !== undefined ? colMap['C'] : 2;
+        const idxD = colMap['D'] !== undefined ? colMap['D'] : 3;
+        const idxE = colMap['E'] !== undefined ? colMap['E'] : 4;
+        const idxF = colMap['F'] !== undefined ? colMap['F'] : 5;
+        const idxG = colMap['G'] !== undefined ? colMap['G'] : 6;
+        const idxK = colMap['K'] !== undefined ? colMap['K'] : 7;
+        const idxL = colMap['L'] !== undefined ? colMap['L'] : 8;
+        const idxM = colMap['M'] !== undefined ? colMap['M'] : 9;
+
+        const parsed = [];
+        for (let rowIdx = 0; rowIdx < table.rows.length; rowIdx++) {
+          const row = table.rows[rowIdx];
+          const cells = row.c || [];
+          const getVal = (idx) => {
+            const c = cells[idx];
+            if (!c) return '';
+            if (c.f !== undefined && c.f !== null && String(c.f).trim() !== '') return String(c.f).trim();
+            if (c.v !== undefined && c.v !== null) return String(c.v).trim();
+            return '';
+          };
+          const no = getVal(idxA);
+          const date = getVal(idxB);
+          const agent = getVal(idxC);
+          const student = getVal(idxD);
+          const code = getVal(idxE);
+          const university = getVal(idxF);
+          const programme = getVal(idxG);
+          const update = getVal(idxK);
+          const referTo = getVal(idxL);
+          const issue = getVal(idxM);
+
+          const lowerNo = no.toLowerCase();
+          if (lowerNo === 'no' || lowerNo.includes('2025') || lowerNo.includes('2026') || lowerNo.includes('2027') || lowerNo.includes('date(')) {
+            if (!agent && !student && !code && !update) continue;
+          }
+          if (date.toLowerCase().includes('file') || agent.toLowerCase() === 'agent name' || update.toLowerCase() === 'update') continue;
+          if (issue.toLowerCase() === 'issue' && !agent && !student && !date) continue;
+          if (!date && !agent && !student && !code && !update && !issue) continue;
+
+          parsed.push({
+            sheetRow: rowIdx + 1,
+            no, date, agent, student, code, university, programme, update, referTo, issue
+          });
+        }
+        return parsed;
+      }
+
+      function fetchViaJsonp(baseUrl, tabName) {
+        return new Promise((resolve, reject) => {
+          const cbName = '__sbGvizCb_' + Math.floor(Math.random() * 1e8);
+          const script = document.createElement('script');
+          let done = false;
+          const cleanup = () => {
+            done = true;
+            try { delete window[cbName]; } catch (e) {}
+            if (script.parentNode) script.parentNode.removeChild(script);
+          };
+          const timer = setTimeout(() => {
+            if (!done) { cleanup(); reject(new Error('JSONP timeout')); }
+          }, 8000);
+
+          window[cbName] = (payload) => {
+            clearTimeout(timer);
+            cleanup();
+            if (payload && payload.table) {
+              resolve(parseGvizTable(payload.table));
+            } else {
+              reject(new Error('Invalid JSONP payload'));
+            }
+          };
+
+          const tqParam = encodeURIComponent('select A,B,C,D,E,F,G,K,L,M');
+          script.src = `${baseUrl}?tqx=out:json;responseHandler:${cbName}&headers=0&tq=${tqParam}&sheet=${encodeURIComponent(tabName)}&_ts=${Date.now()}`;
+          script.onerror = () => {
+            clearTimeout(timer);
+            cleanup();
+            reject(new Error('JSONP script error'));
+          };
+          document.head.appendChild(script);
+        });
+      }
+
+      async function syncFromGoogleSheet(isManual = false) {
+        setSyncUI('syncing');
+        const baseUrl = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(state.sheetId)}/gviz/tq`;
+        const tqParam = encodeURIComponent('select A,B,C,D,E,F,G,K,L,M');
+        const jsonUrl = `${baseUrl}?tqx=out:json&headers=0&tq=${tqParam}&sheet=${encodeURIComponent(state.sheetTab)}&_ts=${Date.now()}`;
+
+        try {
+          const res = await fetch(jsonUrl, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const text = await res.text();
+          const startIdx = text.indexOf('{');
+          const endIdx = text.lastIndexOf('}');
+          if (startIdx === -1 || endIdx === -1) throw new Error('Invalid GViz payload');
+          const payload = JSON.parse(text.slice(startIdx, endIdx + 1));
+          if (payload.status === 'error') throw new Error('Sheet access error');
+          const rows = parseGvizTable(payload.table);
+          if (rows.length > 0) {
+            state.rows = applyLocalEditsToRows(rows);
+            state.lastSyncedAt = new Date();
+            setSyncUI('live');
+            renderAll();
+            if (isManual) showToast(`Live synced ${rows.length} files from Google Sheet`);
+            return;
+          }
+          throw new Error('No rows found');
+        } catch (err) {
+          try {
+            const rows = await fetchViaJsonp(baseUrl, state.sheetTab);
+            if (rows.length > 0) {
+              state.rows = applyLocalEditsToRows(rows);
+              state.lastSyncedAt = new Date();
+              setSyncUI('live');
+              renderAll();
+              if (isManual) showToast(`Live synced ${rows.length} files`);
+              return;
+            }
+          } catch (e) {}
+          setSyncUI('snapshot');
+          renderAll();
+          if (isManual) showToast('Showing verified offline snapshot');
+        }
+      }
+
+      function setSyncUI(mode) {
+        state.syncMode = mode;
+        const chip = document.getElementById('syncChip');
+        const txt = document.getElementById('syncChipText');
+        const svg = document.getElementById('syncIconSvg');
+        const settingsBadge = document.getElementById('settingsSyncStatus');
+
+        chip.classList.remove('live', 'syncing');
+        svg.classList.remove('spinning');
+
+        if (mode === 'live') {
+          chip.classList.add('live');
+          txt.textContent = 'Live Sync';
+          settingsBadge.textContent = 'Live Connected';
+        } else if (mode === 'syncing') {
+          chip.classList.add('syncing');
+          svg.classList.add('spinning');
+          txt.textContent = 'Syncing…';
+          settingsBadge.textContent = 'Syncing…';
+        } else {
+          txt.textContent = 'Snapshot';
+          settingsBadge.textContent = 'Offline Snapshot';
+        }
+      }
+
+      function restartPollTimer() {
+        if (state.pollTimer) {
+          clearInterval(state.pollTimer);
+          state.pollTimer = null;
+        }
+        if (state.autoSync) {
+          state.pollTimer = setInterval(() => {
+            syncFromGoogleSheet(false);
+          }, state.syncIntervalMs);
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function applyAppearance() {
+        document.body.classList.toggle('dark-mode', state.darkMode);
+        document.documentElement.style.setProperty('--app-font', `'${state.fontFamily}', 'Inter', system-ui, sans-serif`);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', state.darkMode ? '#001522' : '#D62828');
+
+        const darkToggle = document.getElementById('toggleDarkMode');
+        if (darkToggle) darkToggle.checked = state.darkMode;
+        const drawerDark = document.getElementById('drawerDarkLabel');
+        if (drawerDark) drawerDark.textContent = state.darkMode ? 'ON' : 'OFF';
+
+        const compactToggle = document.getElementById('toggleCompactMode');
+        if (compactToggle) compactToggle.checked = state.compactMode;
+        const statusList = document.getElementById('statusListContainer');
+        if (statusList) statusList.classList.toggle('compact', state.compactMode);
+
+        const zeroToggle = document.getElementById('toggleZeroInImage');
+        if (zeroToggle) zeroToggle.checked = state.includeZeroInImage;
+
+        const autoToggle = document.getElementById('toggleAutoSync');
+        if (autoToggle) autoToggle.checked = state.autoSync;
+
+        const intervalSel = document.getElementById('selectSyncInterval');
+        if (intervalSel) intervalSel.value = String(state.syncIntervalMs);
+
+        renderFontGrid();
+      }
+
+      function renderFontGrid() {
+        const sel = document.getElementById('selectFontFamily');
+        if (!sel) return;
+        sel.innerHTML = FONTS.map(f => `
+          <option value="${escapeHtml(f.key)}" ${state.fontFamily === f.key ? 'selected' : ''}>${escapeHtml(f.label)}</option>
+        `).join('');
+        sel.value = state.fontFamily;
+      }
+
+      function renderIssueCards(containerEl, rows) {
+        if (!rows.length) {
+          containerEl.innerHTML = `<div class="empty-state">No reported issues matching your filter.</div>`;
+          return;
+        }
+        containerEl.innerHTML = rows.map(r => {
+          const agent = escapeHtml(r.agent || 'Unassigned Agent');
+          const student = escapeHtml(r.student || 'Unnamed Student');
+          const code = r.code ? `<span class="tag-code">${escapeHtml(r.code)}</span>` : '';
+          const uni = r.university ? `<span class="tag-code">${escapeHtml(r.university)}</span>` : '';
+          const hasRemark = r.issue && r.issue.trim().length > 0;
+          const remarkHtml = hasRemark
+            ? `<div class="issue-text-box">${escapeHtml(r.issue)}</div>`
+            : `<div class="issue-text-box no-remark">Marked "Have Issue" — no Column M remark yet</div>`;
+
+          return `
+            <div class="issue-card">
+              <div class="issue-meta-top">
+                <div class="issue-people">
+                  <span class="tag-agent">${agent}</span>
+                  <span class="tag-student">${student}</span>
+                </div>
+                <div style="display:flex;gap:4px;">${code}${uni}</div>
+              </div>
+              ${remarkHtml}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderAll() {
+        const m = computeMetrics();
+
+        // Date & Sync Meta
+        document.getElementById('liveDateDisplay').textContent = formatHumanDate(state.selectedDateIso);
+        document.getElementById('datePickerInput').value = state.selectedDateIso;
+
+        const metaEl = document.getElementById('lastSyncMeta');
+        if (state.lastSyncedAt) {
+          const tStr = state.lastSyncedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          metaEl.textContent = `Live synced at ${tStr} • ${m.totalFiles} files`;
+        } else {
+          metaEl.textContent = `Verified sheet snapshot • ${m.totalFiles} files`;
+        }
+
+        // KPI Cards
+        document.getElementById('kpiNewFiles').textContent = String(m.newFilesCount);
+        document.getElementById('kpiNewSub').textContent = m.newFilesCount > 0
+          ? `Added on ${state.selectedDateIso.slice(5)}`
+          : (m.latestDateIso ? `Latest: ${m.latestDateIso}` : 'Selected date');
+        document.getElementById('kpiTotalFiles').textContent = String(m.totalFiles);
+        document.getElementById('kpiIssueCount').textContent = String(m.issueRows.length);
+
+        // Badges (Drawer + Dock + Sections)
+        document.getElementById('drawerTotalCount').textContent = String(m.totalFiles);
+        document.getElementById('drawerIssueCount').textContent = String(m.issueRows.length);
+        const dockBadge = document.getElementById('dockIssueBadge');
+        dockBadge.textContent = String(m.issueRows.length);
+        dockBadge.classList.toggle('show', m.issueRows.length > 0);
+
+        const issueBadgeText = `${m.issueRows.length} Issue${m.issueRows.length === 1 ? '' : 's'}`;
+        document.getElementById('dashboardIssueBadge').textContent = issueBadgeText;
+        document.getElementById('issuesTabBadge').textContent = issueBadgeText;
+
+        // 19 Statuses with 5-Color Rainbow-Shade Progression
+        const maxCount = Math.max(1, ...m.sortedStatuses.map(s => s.count));
+        const activeCount = m.sortedStatuses.filter(s => s.count > 0).length;
+        document.getElementById('activeStatusBadge').textContent = `${activeCount} Active / ${m.sortedStatuses.length}`;
+
+        const statusContainer = document.getElementById('statusListContainer');
+        statusContainer.innerHTML = m.sortedStatuses.map((item, idx) => {
+          const pal = getStatusCardStyle(idx, m.sortedStatuses.length, item.label);
+          const pct = item.count > 0 ? Math.max(10, Math.round((item.count / maxCount) * 100)) : 0;
+          return `
+            <div class="status-card ${item.count === 0 ? 'zero-row' : ''} ${pal.darkText ? 'light-text-dark' : ''}"
+                 data-status="${escapeHtml(item.label)}"
+                 style="background:${pal.bg};color:${pal.text};">
+              <span class="orb-s1"></span>
+              <span class="orb-s2"></span>
+              <div class="status-left">
+                <span class="status-rank">${idx + 1}</span>
+                <div class="status-info">
+                  <div class="status-name">${escapeHtml(item.label)}</div>
+                  <div class="status-bar-track"><div class="status-bar-fill" style="width:${pct}%"></div></div>
+                </div>
+              </div>
+              <span class="status-count-pill">${item.count}</span>
+            </div>
+          `;
+        }).join('');
+
+        // Drawer Quick Status Jump (Top active statuses)
+        const activeStatuses = m.sortedStatuses.filter(s => s.count > 0).slice(0, 6);
+        const drawerQs = document.getElementById('drawerQuickStatuses');
+        drawerQs.innerHTML = activeStatuses.map(s => `
+          <button class="drawer-nav-item" data-drawer-status="${escapeHtml(s.label)}" type="button" style="padding:7px 8px;font-size:13px;">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(s.label)}</span>
+            <span class="drawer-pill-count amber">${s.count}</span>
+          </button>
+        `).join('');
+
+        // Dashboard Issues Preview
+        renderIssueCards(document.getElementById('dashboardIssuesList'), m.issueRows);
+
+        // Full Issues Tab (Filtered)
+        const iq = state.issueSearch.trim().toLowerCase();
+        const filteredIssues = iq
+          ? m.issueRows.filter(r =>
+              (r.agent || '').toLowerCase().includes(iq) ||
+              (r.student || '').toLowerCase().includes(iq) ||
+              (r.university || '').toLowerCase().includes(iq) ||
+              (r.code || '').toLowerCase().includes(iq) ||
+              (r.issue || '').toLowerCase().includes(iq)
+            )
+          : m.issueRows;
+        renderIssueCards(document.getElementById('fullIssuesList'), filteredIssues);
+
+        // All Student Files Tab
+        renderFilesTab(m);
+      }
+
+      function getGroupFieldMeta(by) {
+        if (by === 'agent') return { label: 'Agents', emptyLabel: 'Unassigned Agent', placeholder: 'Search Agent name…' };
+        if (by === 'university') return { label: 'Universities', emptyLabel: 'No University Listed', placeholder: 'Search University name…' };
+        if (by === 'programme') return { label: 'Programmes', emptyLabel: 'No Programme Listed', placeholder: 'Search Programme…' };
+        if (by === 'update') return { label: 'Update Statuses', emptyLabel: 'Pending / Blank', placeholder: 'Search Update status…' };
+        if (by === 'referTo') return { label: 'Refer To', emptyLabel: 'Not Assigned', placeholder: 'Search Refer To…' };
+        if (by === 'student') return { label: 'Students', emptyLabel: 'Unnamed', placeholder: 'Search Student name…' };
+        return { label: 'All Files', emptyLabel: 'All', placeholder: 'Type to search…' };
+      }
+
+      function getRowGroupValue(r, by) {
+        const meta = getGroupFieldMeta(by);
+        if (by === 'update') {
+          const st = normalizeStatus(r.update) || (r.update || '').trim();
+          return st || meta.emptyLabel;
+        }
+        const raw = (r[by] || '').replace(/\s+/g, ' ').trim();
+        return raw || meta.emptyLabel;
+      }
+
+      function buildFilesListCopyText(title, rows) {
+        const lines = [];
+        lines.push(`*STUDY BRIDGE — ${title} (${rows.length} ${rows.length === 1 ? 'File' : 'Files'})*`);
+        lines.push(`Date: ${formatHumanDate(state.selectedDateIso)}`);
+        lines.push('');
+        rows.forEach((r, i) => {
+          const name = (r.student && r.student.trim()) ? r.student.trim() : (r.code ? `Unnamed (${r.code})` : `Entry #${r.no || (i + 1)}`);
+          const codePart = r.code ? ` (${r.code})` : '';
+          lines.push(`${i + 1}. *${name}*${codePart}`);
+          const meta1 = [];
+          if (r.agent) meta1.push(`Agent: ${r.agent}`);
+          if (r.university) meta1.push(`University: ${r.university}`);
+          if (r.programme) meta1.push(`Programme: ${r.programme}`);
+          if (meta1.length) lines.push(`   ${meta1.join(' | ')}`);
+          const meta2 = [];
+          const st = normalizeStatus(r.update) || (r.update || '').trim() || 'Pending';
+          meta2.push(`Update: ${st}`);
+          if (r.referTo) meta2.push(`Refer To: ${r.referTo}`);
+          if (r.date) meta2.push(`Date: ${r.date}`);
+          lines.push(`   ${meta2.join(' | ')}`);
+          if (r.issue && r.issue.trim()) {
+            lines.push(`   Issue: ${r.issue.trim()}`);
+          }
+          lines.push('');
+        });
+        return lines.join('\n').trim();
+      }
+
+      function renderCopyFilesButton(count) {
+        if (!count) return '';
+        return `
+          <div style="margin-top: 12px;">
+            <button type="button" class="btn-primary" id="btnCopyGroupFiles">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>Copy All File Details (${count})</span>
+            </button>
+          </div>
+        `;
+      }
+
+      function renderStudentBoxes(items) {
+        if (!items.length) {
+          return `<div class="empty-state">No student files found here.</div>`;
+        }
+        return items.map(({ r, idx }) => {
+          const displayName = (r.student && r.student.trim())
+            ? r.student.trim()
+            : (r.code ? `Unnamed (${r.code})` : `Entry #${r.no || (idx + 1)}`);
+          return `
+            <div class="student-name-box" data-student-key="${escapeHtml(getRowKey(r, idx))}">
+              <span class="student-box-title">${escapeHtml(displayName)}</span>
+              <span class="student-box-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderFilesTab(m) {
+        const by = state.fileSearchBy || 'all';
+        const meta = getGroupFieldMeta(by);
+        const searchInput = document.getElementById('fileSearchInput');
+        if (searchInput) searchInput.placeholder = meta.placeholder;
+
+        const isCategoryMode = ['agent', 'university', 'programme', 'update', 'referTo'].includes(by);
+        const chipsEl = document.getElementById('fileFilterChips');
+        const listEl = document.getElementById('allFilesList');
+        const badgeEl = document.getElementById('filesCountBadge');
+
+        // Filter status chips apply cleanly in flat student mode; hide inside category overview to avoid confusion
+        if (isCategoryMode && !state.fileSelectedGroup) {
+          chipsEl.style.display = 'none';
+        } else {
+          chipsEl.style.display = 'flex';
+          const filterOpts = ['ALL', 'Have Issue', 'Offer Letter Received', 'EMGS Paid', 'Applied', 'Pending Status'];
+          chipsEl.innerHTML = filterOpts.map(opt => `
+            <button type="button" class="chip-btn ${state.fileFilter === opt ? 'active' : ''}" data-file-filter="${escapeHtml(opt)}">
+              ${opt === 'ALL' ? `All (${m.totalFiles})` : escapeHtml(opt)}
+            </button>
+          `).join('');
+        }
+
+        const q = state.fileSearch.trim().toLowerCase();
+
+        // MODE A: Category Summary List (Agent / University / Programme / Update / Refer To) with Student Counts
+        if (isCategoryMode && !state.fileSelectedGroup) {
+          const groupMap = new Map();
+          m.validRows.forEach((r, idx) => {
+            const gVal = getRowGroupValue(r, by);
+            if (!groupMap.has(gVal)) groupMap.set(gVal, []);
+            groupMap.get(gVal).push({ r, idx });
+          });
+
+          let groups = Array.from(groupMap.entries()).map(([name, items]) => ({ name, count: items.length, items }));
+          if (q) {
+            groups = groups.filter(g => g.name.toLowerCase().includes(q));
+          }
+          // Sort highest student count first, alphabetical tie-break
+          groups.sort((a, b) => {
+            if (b.count !== a.count) return b.count - a.count;
+            return a.name.localeCompare(b.name);
+          });
+
+          badgeEl.textContent = `${groups.length} ${meta.label}`;
+          if (!groups.length) {
+            listEl.innerHTML = `<div class="empty-state">No ${escapeHtml(meta.label.toLowerCase())} match "${escapeHtml(state.fileSearch)}".</div>`;
+            return;
+          }
+
+          listEl.innerHTML = groups.map(g => `
+            <div class="group-box" data-group-value="${escapeHtml(g.name)}">
+              <span class="group-box-name">${escapeHtml(g.name)}</span>
+              <span class="group-box-right">
+                <span class="group-count-pill">${g.count} ${g.count === 1 ? 'File' : 'Files'}</span>
+                <span class="student-box-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </span>
+              </span>
+            </div>
+          `).join('');
+          return;
+        }
+
+        // MODE B: Drilled down into a specific Agent / University / Programme / Update / Refer To
+        if (isCategoryMode && state.fileSelectedGroup) {
+          const filtered = m.validRows.map((r, idx) => ({ r, idx })).filter(({ r }) => {
+            if (getRowGroupValue(r, by) !== state.fileSelectedGroup) return false;
+            const st = normalizeStatus(r.update);
+            if (state.fileFilter === 'Pending Status' && st) return false;
+            if (state.fileFilter !== 'ALL' && state.fileFilter !== 'Pending Status' && st !== state.fileFilter) return false;
+            if (!q) return true;
+            return (
+              (r.student || '').toLowerCase().includes(q) ||
+              (r.code || '').toLowerCase().includes(q) ||
+              (r.university || '').toLowerCase().includes(q) ||
+              (r.agent || '').toLowerCase().includes(q) ||
+              (r.programme || '').toLowerCase().includes(q)
+            );
+          });
+
+          state.lastRenderedFiles = filtered.map(x => x.r);
+          state.lastRenderedGroupTitle = `${meta.label}: ${state.fileSelectedGroup}`;
+          badgeEl.textContent = `${filtered.length} Student${filtered.length === 1 ? '' : 's'}`;
+          listEl.innerHTML = `
+            <div class="group-back-bar">
+              <button type="button" class="group-back-btn" id="btnBackToGroups">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span>Back</span>
+              </button>
+              <span class="group-back-title">${escapeHtml(state.fileSelectedGroup)} (${filtered.length})</span>
+            </div>
+            ${renderStudentBoxes(filtered)}
+            ${renderCopyFilesButton(filtered.length)}
+          `;
+          return;
+        }
+
+        // MODE C: Flat Name-Only Student List (Search: All or Student)
+        const filtered = m.validRows.map((r, idx) => ({ r, idx })).filter(({ r }) => {
+          const st = normalizeStatus(r.update);
+          if (state.fileFilter === 'Pending Status' && st) return false;
+          if (state.fileFilter !== 'ALL' && state.fileFilter !== 'Pending Status' && st !== state.fileFilter) return false;
+          if (!q) return true;
+          if (by === 'student') return (r.student || '').toLowerCase().includes(q);
+          return (
+            (r.student || '').toLowerCase().includes(q) ||
+            (r.agent || '').toLowerCase().includes(q) ||
+            (r.code || '').toLowerCase().includes(q) ||
+            (r.university || '').toLowerCase().includes(q) ||
+            (r.programme || '').toLowerCase().includes(q) ||
+            (st || r.update || '').toLowerCase().includes(q) ||
+            (r.referTo || '').toLowerCase().includes(q)
+          );
+        });
+
+        state.lastRenderedFiles = filtered.map(x => x.r);
+        state.lastRenderedGroupTitle = state.fileFilter !== 'ALL'
+          ? `Status: ${state.fileFilter}`
+          : (q ? `Search: ${state.fileSearch.trim()}` : 'All Student Files');
+        badgeEl.textContent = `${filtered.length} / ${m.totalFiles}`;
+        listEl.innerHTML = renderStudentBoxes(filtered) + renderCopyFilesButton(filtered.length);
+      }
+
+      async function pushEditToGoogleSheet(rowObj) {
+        if (!state.appsScriptUrl || !state.appsScriptUrl.trim()) return { pushed: false, reason: 'no_url' };
+        try {
+          const res = await fetch(state.appsScriptUrl.trim(), {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'updateRow',
+              sheetTab: state.sheetTab,
+              sheetRow: rowObj.sheetRow || null,
+              no: rowObj.no || '',
+              code: rowObj.code || '',
+              date: rowObj.date || '',
+              agent: rowObj.agent || '',
+              student: rowObj.student || '',
+              university: rowObj.university || '',
+              programme: rowObj.programme || '',
+              update: rowObj.update || '',
+              referTo: rowObj.referTo || '',
+              issue: rowObj.issue || ''
+            })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return { pushed: true };
+        } catch (err) {
+          return { pushed: false, reason: 'network' };
+        }
+      }
+
+      function openStudentDetailModal(rowKey, editMode = false) {
+        const rowIdx = state.rows.findIndex((r, idx) => getRowKey(r, idx) === rowKey);
+        if (rowIdx === -1) return;
+        const r = state.rows[rowIdx];
+        const titleName = (r.student && r.student.trim()) ? r.student.trim() : (r.code || 'Student Details');
+        document.getElementById('detailModalTitle').textContent = editMode ? `Edit: ${titleName}` : titleName;
+        const body = document.getElementById('detailModalBody');
+
+        if (!editMode) {
+          const statusVal = normalizeStatus(r.update) || r.update || 'Pending';
+          body.innerHTML = `
+            <div class="detail-kv-grid">
+              <div class="detail-kv-item">
+                <span class="detail-kv-lbl">Student Name</span>
+                <span class="detail-kv-val">${escapeHtml(r.student || '—')}</span>
+              </div>
+              <div class="detail-kv-item">
+                <span class="detail-kv-lbl">File Code</span>
+                <span class="detail-kv-val">${escapeHtml(r.code || '—')}</span>
+              </div>
+              <div class="detail-kv-item">
+                <span class="detail-kv-lbl">Agent Name</span>
+                <span class="detail-kv-val">${escapeHtml(r.agent || '—')}</span>
+              </div>
+              <div class="detail-kv-item">
+                <span class="detail-kv-lbl">Entry Date</span>
+                <span class="detail-kv-val">${escapeHtml(r.date || '—')}</span>
+              </div>
+              <div class="detail-kv-item">
+                <span class="detail-kv-lbl">University</span>
+                <span class="detail-kv-val">${escapeHtml(r.university || '—')}</span>
+              </div>
+              <div class="detail-kv-item">
+                <span class="detail-kv-lbl">Programme</span>
+                <span class="detail-kv-val">${escapeHtml(r.programme || '—')}</span>
+              </div>
+              <div class="detail-kv-item">
+                <span class="detail-kv-lbl">Update Status</span>
+                <span class="detail-kv-val" style="color:#F77F00;">${escapeHtml(statusVal)}</span>
+              </div>
+              <div class="detail-kv-item">
+                <span class="detail-kv-lbl">Refer To</span>
+                <span class="detail-kv-val">${escapeHtml(r.referTo || '—')}</span>
+              </div>
+              <div class="detail-kv-item full">
+                <span class="detail-kv-lbl">Issue / Remarks</span>
+                <span class="detail-kv-val" style="color:${r.issue ? '#D62828' : 'var(--text-muted)'};">${escapeHtml(r.issue || 'No issues reported')}</span>
+              </div>
+            </div>
+            <button type="button" class="btn-primary" id="btnStartEditStudent">Edit Student Details</button>
+          `;
+          document.getElementById('btnStartEditStudent').addEventListener('click', () => {
+            openStudentDetailModal(rowKey, true);
+          });
+        } else {
+          const curStatus = normalizeStatus(r.update) || r.update || '';
+          const statusOptions = [''].concat(CANONICAL_STATUSES.map(c => c.label));
+          if (curStatus && !statusOptions.includes(curStatus)) statusOptions.push(curStatus);
+          body.innerHTML = `
+            <div class="field-group">
+              <label class="field-label" for="editStudent">Student Name</label>
+              <input type="text" id="editStudent" class="text-input" value="${escapeHtml(r.student || '')}" />
+            </div>
+            <div class="btn-row-2">
+              <div class="field-group">
+                <label class="field-label" for="editAgent">Agent</label>
+                <input type="text" id="editAgent" class="text-input" value="${escapeHtml(r.agent || '')}" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="editCode">File Code</label>
+                <input type="text" id="editCode" class="text-input" value="${escapeHtml(r.code || '')}" />
+              </div>
+            </div>
+            <div class="btn-row-2">
+              <div class="field-group">
+                <label class="field-label" for="editUniversity">University</label>
+                <input type="text" id="editUniversity" class="text-input" value="${escapeHtml(r.university || '')}" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="editProgramme">Programme</label>
+                <input type="text" id="editProgramme" class="text-input" value="${escapeHtml(r.programme || '')}" />
+              </div>
+            </div>
+            <div class="btn-row-2">
+              <div class="field-group">
+                <label class="field-label" for="editUpdate">Update Status</label>
+                <select id="editUpdate" class="select-input">
+                  ${statusOptions.map(opt => `<option value="${escapeHtml(opt)}" ${opt === curStatus ? 'selected' : ''}>${opt || '— Select Status —'}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="editReferTo">Refer To</label>
+                <input type="text" id="editReferTo" class="text-input" value="${escapeHtml(r.referTo || '')}" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="editDate">Date</label>
+              <input type="text" id="editDate" class="text-input" value="${escapeHtml(r.date || '')}" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="editIssue">Issue / Remarks</label>
+              <input type="text" id="editIssue" class="text-input" value="${escapeHtml(r.issue || '')}" />
+            </div>
+            <div class="btn-row-2" style="margin-top:12px;">
+              <button type="button" class="btn-secondary" id="btnCancelEditStudent">Cancel</button>
+              <button type="button" class="btn-primary" id="btnSaveEditStudent">Save Changes</button>
+            </div>
+          `;
+          document.getElementById('btnCancelEditStudent').addEventListener('click', () => {
+            openStudentDetailModal(rowKey, false);
+          });
+          document.getElementById('btnSaveEditStudent').addEventListener('click', async () => {
+            const updated = Object.assign({}, r, {
+              student: document.getElementById('editStudent').value.trim(),
+              agent: document.getElementById('editAgent').value.trim(),
+              code: document.getElementById('editCode').value.trim(),
+              university: document.getElementById('editUniversity').value.trim(),
+              programme: document.getElementById('editProgramme').value.trim(),
+              update: document.getElementById('editUpdate').value.trim(),
+              referTo: document.getElementById('editReferTo').value.trim(),
+              date: document.getElementById('editDate').value.trim(),
+              issue: document.getElementById('editIssue').value.trim()
+            });
+            state.rows[rowIdx] = updated;
+            const newKey = getRowKey(updated, rowIdx);
+            state.localEdits[newKey] = updated;
+            savePrefs();
+            renderAll();
+            openStudentDetailModal(newKey, false);
+
+            const res = await pushEditToGoogleSheet(updated);
+            if (res.pushed) {
+              delete state.localEdits[newKey];
+              savePrefs();
+              showToast('Saved & synced to Google Sheet!');
+            } else if (res.reason === 'no_url') {
+              showToast('Saved in app! Add Sync Script URL in Settings for Google Sheet write-back');
+            } else {
+              showToast('Saved locally (Google Sheet sync retry pending)');
+            }
+          });
+        }
+        document.getElementById('detailModal').classList.add('open');
+      }
+
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        document.querySelectorAll('.tab-view').forEach(v => v.classList.toggle('active', v.id === tabId));
+        document.querySelectorAll('.dock-btn[data-tab]').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tabId));
+        document.querySelectorAll('.drawer-nav-item[data-drawer-tab]').forEach(b => b.classList.toggle('active', b.getAttribute('data-drawer-tab') === tabId));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openDrawer() {
+        document.getElementById('sideDrawer').classList.add('open');
+        document.getElementById('drawerBackdrop').classList.add('open');
+      }
+      function closeDrawer() {
+        document.getElementById('sideDrawer').classList.remove('open');
+        document.getElementById('drawerBackdrop').classList.remove('open');
+      }
+
+      function openRowsModal(title, rows) {
+        document.getElementById('detailModalTitle').textContent = `${title} (${rows.length})`;
+        const body = document.getElementById('detailModalBody');
+        if (!rows.length) {
+          body.innerHTML = `<div class="empty-state">No student files in this category right now.</div>`;
+        } else {
+          body.innerHTML = `<div class="files-list">` + rows.map(r => `
+            <div class="file-card">
+              <div class="file-card-top">
+                <span class="file-student-name">${escapeHtml(r.student || 'Unnamed Student')}</span>
+                ${r.code ? `<span class="tag-code">${escapeHtml(r.code)}</span>` : ''}
+              </div>
+              <div class="file-card-sub">
+                <span class="tag-agent">${escapeHtml(r.agent || 'Unassigned')}</span>
+                ${r.university ? `<span class="tag-code">${escapeHtml(r.university)}</span>` : ''}
+                ${r.date ? `<span class="tag-code">${escapeHtml(r.date)}</span>` : ''}
+              </div>
+              ${r.issue ? `<div class="issue-text-box" style="margin-top:4px;">${escapeHtml(r.issue)}</div>` : ''}
+            </div>
+          `).join('') + `</div>`;
+        }
+        document.getElementById('detailModal').classList.add('open');
+      }
+
+      // ============================================================
+      // 1080px DAILY UPDATE PNG GENERATOR (5-COLOR SIGNATURE DESIGN)
+      // ============================================================
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function wrapCanvasLines(ctx, text, maxW) {
+        const words = String(text || '').split(/\s+/);
+        const lines = [];
+        let line = '';
+        for (const w of words) {
+          const test = line ? line + ' ' + w : w;
+          if (ctx.measureText(test).width > maxW && line) {
+            lines.push(line);
+            line = w;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines.length ? lines : ['—'];
+      }
+
+      function generateDailyUpdatePng() {
+        const m = computeMetrics();
+        const isDark = state.darkMode;
+        const W = 1080;
+        const pad = 52;
+        const innerW = W - pad * 2;
+
+        const statusesForImg = state.includeZeroInImage
+          ? m.sortedStatuses
+          : m.sortedStatuses.filter(s => s.count > 0);
+
+        const tempCanvas = document.createElement('canvas');
+        const tctx = tempCanvas.getContext('2d');
+        tctx.font = '600 22px Inter, sans-serif';
+
+        const statusRowsCount = Math.max(1, Math.ceil(statusesForImg.length / 2));
+        const statusRowH = 62;
+        const statusGridH = statusRowsCount * statusRowH + (statusRowsCount - 1) * 12;
+
+        const issueCardMetrics = m.issueRows.map(r => {
+          const txt = (r.issue && r.issue.trim()) ? r.issue : 'Marked "Have Issue" — awaiting remark';
+          const lines = wrapCanvasLines(tctx, txt, innerW - 72);
+          return { row: r, lines, h: 66 + lines.length * 30 + 20 };
+        });
+
+        const issuesSectionH = m.issueRows.length
+          ? 84 + issueCardMetrics.reduce((acc, it) => acc + it.h + 14, 0) + 24
+          : 140;
+
+        const headerH = 210;
+        const kpiH = 152;
+        const statusSectionH = 82 + statusGridH + 30;
+        const footerH = 74;
+        const totalH = pad + headerH + 26 + kpiH + 26 + statusSectionH + 26 + issuesSectionH + footerH;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = totalH;
+        const ctx = canvas.getContext('2d');
+
+        // Background (Pure White in Light Mode)
+        ctx.fillStyle = isDark ? '#001522' : '#FFFFFF';
+        ctx.fillRect(0, 0, W, totalH);
+
+        // Header Card (Sunset Crimson -> Tangerine -> Amber)
+        let y = pad;
+        drawRoundedRect(ctx, pad, y, innerW, headerH, 28);
+        const hGrad = ctx.createLinearGradient(pad, y, pad + innerW, y + headerH);
+        hGrad.addColorStop(0, '#D62828');
+        hGrad.addColorStop(0.62, '#F77F00');
+        hGrad.addColorStop(1, '#FCBF49');
+        ctx.fillStyle = hGrad;
+        ctx.fill();
+
+        // Decorative translucent palette circles in header
+        ctx.save();
+        drawRoundedRect(ctx, pad, y, innerW, headerH, 28);
+        ctx.clip();
+        ctx.fillStyle = 'rgba(247, 127, 0, 0.24)';
+        ctx.beginPath(); ctx.arc(pad + innerW - 70, y + 36, 95, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(252, 191, 73, 0.18)';
+        ctx.beginPath(); ctx.arc(pad + innerW - 180, y + headerH - 20, 62, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(214, 40, 40, 0.20)';
+        ctx.beginPath(); ctx.arc(pad + 60, y + headerH, 55, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        // SB Badge
+        drawRoundedRect(ctx, pad + 32, y + 36, 86, 86, 22);
+        const badgeGrad = ctx.createLinearGradient(pad + 32, y + 36, pad + 118, y + 122);
+        badgeGrad.addColorStop(0, '#F77F00');
+        badgeGrad.addColorStop(1, '#D62828');
+        ctx.fillStyle = badgeGrad;
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '900 38px Montserrat, Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('SB', pad + 75, y + 81);
+
+        // Title & Date
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = '#EAE2B7';
+        ctx.font = '800 34px Inter, sans-serif';
+        ctx.fillText('STUDY BRIDGE DAILY UPDATE', pad + 142, y + 74);
+
+        ctx.fillStyle = '#FCBF49';
+        ctx.font = '700 22px Inter, sans-serif';
+        ctx.fillText(formatHumanDate(state.selectedDateIso), pad + 142, y + 112);
+
+        // 5-Color Strip Bar inside header bottom
+        const stripColors = ['#003049', '#D62828', '#F77F00', '#FCBF49', '#EAE2B7'];
+        const segW = (innerW - 64) / 5;
+        stripColors.forEach((col, i) => {
+          ctx.fillStyle = col;
+          ctx.fillRect(pad + 32 + i * segW, y + headerH - 22, segW, 7);
+        });
+
+        // 3 KPI Cards
+        y += headerH + 26;
+        const gap = 18;
+        const kpiW = (innerW - gap * 2) / 3;
+        const kpis = [
+          { title: 'NEW FILE ENTRY', val: String(m.newFilesCount), sub: 'Selected date', c1: '#003049', c2: '#0A4A6B', dark: false },
+          { title: 'TOTAL FILES', val: String(m.totalFiles), sub: 'Active in sheet', c1: '#EAE2B7', c2: '#FCBF49', dark: true },
+          { title: 'WITH ISSUES', val: String(m.issueRows.length), sub: 'Action needed', c1: '#F77F00', c2: '#D62828', dark: false }
+        ];
+        kpis.forEach((k, i) => {
+          const kx = pad + i * (kpiW + gap);
+          drawRoundedRect(ctx, kx, y, kpiW, kpiH, 22);
+          const kg = ctx.createLinearGradient(kx, y, kx + kpiW, y + kpiH);
+          kg.addColorStop(0, k.c1);
+          kg.addColorStop(1, k.c2);
+          ctx.fillStyle = kg;
+          ctx.fill();
+
+          ctx.fillStyle = k.dark ? 'rgba(0,48,73,0.82)' : 'rgba(234,226,183,0.92)';
+          ctx.font = '800 17px Inter, sans-serif';
+          ctx.fillText(k.title, kx + 24, y + 40);
+
+          ctx.fillStyle = k.dark ? '#003049' : '#FFFFFF';
+          ctx.font = '900 54px Inter, sans-serif';
+          ctx.fillText(k.val, kx + 24, y + 104);
+
+          ctx.fillStyle = k.dark ? 'rgba(0,48,73,0.78)' : 'rgba(255,255,255,0.84)';
+          ctx.font = '600 16px Inter, sans-serif';
+          ctx.fillText(k.sub, kx + 24, y + 134);
+        });
+
+        // Status Breakdown Card
+        y += kpiH + 26;
+        drawRoundedRect(ctx, pad, y, innerW, statusSectionH, 24);
+        ctx.fillStyle = isDark ? '#032234' : '#FFFDF5';
+        ctx.fill();
+        ctx.strokeStyle = isDark ? 'rgba(234,226,183,0.16)' : 'rgba(0,48,73,0.12)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = isDark ? '#EAE2B7' : '#003049';
+        ctx.font = '800 24px Inter, sans-serif';
+        ctx.fillText('FILE STATUS BREAKDOWN', pad + 28, y + 48);
+
+        const colW = (innerW - 56 - 16) / 2;
+        const gridStartY = y + 74;
+        statusesForImg.forEach((st, idx) => {
+          const col = idx % 2;
+          const rowIdx = Math.floor(idx / 2);
+          const rx = pad + 28 + col * (colW + 16);
+          const ry = gridStartY + rowIdx * (statusRowH + 12);
+          const stPal = getStatusCardStyle(idx, statusesForImg.length, st.label);
+          const bgHex = stPal.flatHex;
+          const useDarkText = stPal.darkText;
+
+          ctx.save();
+          if (st.count === 0) ctx.globalAlpha = 0.55;
+          drawRoundedRect(ctx, rx, ry, colW, statusRowH, 14);
+          ctx.fillStyle = bgHex;
+          ctx.fill();
+
+          ctx.fillStyle = useDarkText ? '#003049' : '#FFFFFF';
+          ctx.font = '700 20px Inter, sans-serif';
+          ctx.textBaseline = 'middle';
+          let lbl = st.label;
+          while (ctx.measureText(lbl).width > colW - 102 && lbl.length > 4) {
+            lbl = lbl.slice(0, -2) + '…';
+          }
+          ctx.fillText(lbl, rx + 18, ry + statusRowH / 2);
+
+          // Count Pill
+          const pillW = 58;
+          const pillH = 38;
+          const px = rx + colW - pillW - 12;
+          const py = ry + (statusRowH - pillH) / 2;
+          drawRoundedRect(ctx, px, py, pillW, pillH, 19);
+          ctx.fillStyle = useDarkText ? 'rgba(0,48,73,0.16)' : 'rgba(0,0,0,0.22)';
+          ctx.fill();
+
+          ctx.fillStyle = useDarkText ? '#003049' : '#FFFFFF';
+          ctx.font = '900 22px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(st.count), px + pillW / 2, py + pillH / 2 + 1);
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'alphabetic';
+          ctx.restore();
+        });
+
+        // Issues Section
+        y += statusSectionH + 26;
+        drawRoundedRect(ctx, pad, y, innerW, issuesSectionH, 24);
+        ctx.fillStyle = isDark ? '#032234' : '#FFFDF5';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(214, 40, 40, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#D62828';
+        ctx.font = '800 24px Inter, sans-serif';
+        ctx.fillText(`FILES HAVING ISSUES (${m.issueRows.length})`, pad + 28, y + 48);
+
+        if (!m.issueRows.length) {
+          ctx.fillStyle = isDark ? '#9BB2C0' : '#647C8B';
+          ctx.font = '600 20px Inter, sans-serif';
+          ctx.fillText('All clear — no open issues reported.', pad + 28, y + 98);
+        } else {
+          let iy = y + 72;
+          issueCardMetrics.forEach(item => {
+            drawRoundedRect(ctx, pad + 24, iy, innerW - 48, item.h, 16);
+            ctx.fillStyle = isDark ? '#093752' : '#F3ECD0';
+            ctx.fill();
+
+            // Left red bar
+            ctx.fillStyle = '#D62828';
+            ctx.fillRect(pad + 24, iy + 12, 6, item.h - 24);
+
+            const agentStr = item.row.agent || 'Unassigned Agent';
+            const studentStr = item.row.student || 'Unnamed Student';
+            ctx.fillStyle = isDark ? '#FCBF49' : '#C25900';
+            ctx.font = '800 20px Inter, sans-serif';
+            ctx.fillText(agentStr, pad + 44, iy + 36);
+
+            const aw = ctx.measureText(agentStr).width;
+            ctx.fillStyle = isDark ? '#EAE2B7' : '#003049';
+            ctx.font = '800 20px Inter, sans-serif';
+            ctx.fillText('  •  ' + studentStr, pad + 44 + aw, iy + 36);
+
+            ctx.fillStyle = isDark ? '#FFA3A3' : '#B91C1C';
+            ctx.font = '600 20px Inter, sans-serif';
+            item.lines.forEach((ln, li) => {
+              ctx.fillText(ln, pad + 44, iy + 68 + li * 30);
+            });
+
+            iy += item.h + 14;
+          });
+        }
+
+        // Footer
+        ctx.fillStyle = isDark ? '#9BB2C0' : '#647C8B';
+        ctx.font = '600 17px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Generated by SB Update • Study Bridge', W / 2, totalH - 28);
+
+        return canvas.toDataURL('image/png');
+      }
+
+      function dataUrlToBlob(dataUrl) {
+        const parts = dataUrl.split(',');
+        const bstr = atob(parts[1]);
+        const u8 = new Uint8Array(bstr.length);
+        for (let i = 0; i < bstr.length; i++) u8[i] = bstr.charCodeAt(i);
+        return new Blob([u8], { type: 'image/png' });
+      }
+
+      let fsHideTimer = null;
+      let fsShowAllStatuses = false;
+
+      function renderFullScreenReport() {
+        const m = computeMetrics();
+        const card = document.getElementById('fsReportCard');
+        const statuses = fsShowAllStatuses
+          ? m.sortedStatuses
+          : m.sortedStatuses.filter(s => s.count > 0);
+        const listToShow = statuses.length ? statuses : m.sortedStatuses.slice(0, 6);
+
+        // Clean Full Screen layout without LIVE SYNCED / Column K / Col M labels
+        const statusHtml = listToShow.map((st, idx) => {
+          const pal = getStatusCardStyle(idx, listToShow.length, st.label);
+          return `
+            <div class="fs-st-item ${pal.darkText ? 'dark-txt' : ''}" style="background:${pal.bg};color:${pal.text};${st.count === 0 ? 'opacity:0.55;' : ''}">
+              <span class="fs-st-lbl">${idx + 1}. ${escapeHtml(st.label)}</span>
+              <span class="fs-st-cnt">${st.count}</span>
+            </div>
+          `;
+        }).join('');
+
+        const issuesHtml = m.issueRows.length
+          ? m.issueRows.map(r => {
+              const remark = (r.issue && r.issue.trim()) ? r.issue : 'Marked "Have Issue" — awaiting remark';
+              return `
+                <div class="fs-issue-row">
+                  <div class="fs-issue-top">
+                    <span class="fs-issue-agent">${escapeHtml(r.agent || 'Agent')}</span>
+                    <span>—</span>
+                    <span class="fs-issue-student">${escapeHtml(r.student || 'Student')}</span>
+                    ${r.university ? `<span style="opacity:0.7;font-weight:700;">(${escapeHtml(r.university)})</span>` : ''}
+                  </div>
+                  <div class="fs-issue-remark">${escapeHtml(remark)}</div>
+                </div>
+              `;
+            }).join('')
+          : `<div style="font-size:11px;color:var(--text-muted);text-align:center;padding:6px 0;">All clear — no open issues reported.</div>`;
+
+        card.innerHTML = `
+          <div class="fs-hdr">
+            <div class="fs-hdr-left">
+              <div class="fs-sb-badge">SB</div>
+              <div>
+                <div class="fs-hdr-title">Study Bridge Daily File Update</div>
+                <div class="fs-hdr-date">${escapeHtml(formatHumanDate(state.selectedDateIso))}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fs-kpis">
+            <div class="fs-kpi k1">
+              <span class="fs-kpi-lbl">New Entry</span>
+              <span class="fs-kpi-num">${m.newFilesCount}</span>
+            </div>
+            <div class="fs-kpi k2">
+              <span class="fs-kpi-lbl">Total Files</span>
+              <span class="fs-kpi-num">${m.totalFiles}</span>
+            </div>
+            <div class="fs-kpi k3">
+              <span class="fs-kpi-lbl">Issues</span>
+              <span class="fs-kpi-num">${m.issueRows.length}</span>
+            </div>
+          </div>
+
+          <div class="fs-sec-box">
+            <div class="fs-sec-head">
+              <span>Update Status Summary</span>
+              <span style="opacity:0.7;">${listToShow.length} Shown</span>
+            </div>
+            <div class="fs-status-grid">${statusHtml}</div>
+          </div>
+
+          <div class="fs-sec-box">
+            <div class="fs-sec-head">
+              <span style="color:#D62828;">Issues Requiring Attention (${m.issueRows.length})</span>
+            </div>
+            <div class="fs-issues-list">${issuesHtml}</div>
+          </div>
+        `;
+
+        document.getElementById('btnFsToggleZero').textContent = fsShowAllStatuses ? 'All 19' : 'Active Only';
+        fitFullScreenCard();
+      }
+
+      function fitFullScreenCard() {
+        const outer = document.getElementById('fsStageOuter');
+        const card = document.getElementById('fsReportCard');
+        if (!outer || !card) return;
+        card.style.transform = 'scale(1)';
+        const availW = Math.max(200, outer.clientWidth - 4);
+        const availH = Math.max(200, outer.clientHeight - 4);
+        const cardW = card.scrollWidth || card.offsetWidth;
+        const cardH = card.scrollHeight || card.offsetHeight;
+        const scale = Math.min(1, availW / cardW, availH / cardH);
+        card.style.transform = `scale(${scale.toFixed(4)})`;
+      }
+
+      function showFsControlsBriefly() {
+        const ctrl = document.getElementById('fsControls');
+        if (!ctrl) return;
+        ctrl.classList.remove('faded');
+        clearTimeout(fsHideTimer);
+        fsHideTimer = setTimeout(() => {
+          ctrl.classList.add('faded');
+        }, 2800);
+      }
+
+      function openFullScreenView() {
+        document.getElementById('exportModal').classList.remove('open');
+        const overlay = document.getElementById('fsOverlay');
+        overlay.classList.add('open');
+        renderFullScreenReport();
+        requestAnimationFrame(fitFullScreenCard);
+        showFsControlsBriefly();
+        try {
+          if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          }
+        } catch (e) {}
+        showToast('Auto-fitted to 1 screen — tap anywhere to show/hide buttons');
+      }
+
+      function closeFullScreenView() {
+        clearTimeout(fsHideTimer);
+        document.getElementById('fsOverlay').classList.remove('open');
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          }
+        } catch (e) {}
+      }
+
+      function openExportModal() {
+        const dataUrl = generateDailyUpdatePng();
+        state.lastExportDataUrl = dataUrl;
+        document.getElementById('exportPreviewImg').src = dataUrl;
+        document.getElementById('exportModal').classList.add('open');
+      }
+
+      function downloadCurrentPng() {
+        const dataUrl = state.lastExportDataUrl || generateDailyUpdatePng();
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = `SB-Update-${state.selectedDateIso}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('Daily Update PNG downloaded');
+      }
+
+      async function shareCurrentPng() {
+        const dataUrl = state.lastExportDataUrl || generateDailyUpdatePng();
+        const filename = `SB-Update-${state.selectedDateIso}.png`;
+        try {
+          const blob = dataUrlToBlob(dataUrl);
+          const file = new File([blob], filename, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: 'Study Bridge Daily Update',
+              text: `SB Daily Update — ${formatHumanDate(state.selectedDateIso)}`,
+              files: [file]
+            });
+            return;
+          }
+        } catch (e) {}
+        downloadCurrentPng();
+      }
+
+      async function copyCurrentPng() {
+        const dataUrl = state.lastExportDataUrl || generateDailyUpdatePng();
+        try {
+          const blob = dataUrlToBlob(dataUrl);
+          if (navigator.clipboard && window.ClipboardItem) {
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+            showToast('Image copied to clipboard');
+            return;
+          }
+        } catch (e) {}
+        downloadCurrentPng();
+      }
+
+      function copyTextSafe(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(successMsg); } catch (e) { showToast('Copy unavailable'); }
+        ta.remove();
+      }
+
+      function buildWhatsAppReport(issuesOnly = false) {
+        const m = computeMetrics();
+        const lines = [];
+        lines.push(`*STUDY BRIDGE — DAILY FILE UPDATE*`);
+        lines.push(`Date: ${formatHumanDate(state.selectedDateIso)}`);
+        lines.push(`New File Entry: *${m.newFilesCount}* | Total Files: *${m.totalFiles}* | Issues: *${m.issueRows.length}*`);
+        lines.push('');
+
+        if (!issuesOnly) {
+          lines.push('*Status Breakdown:*');
+          m.sortedStatuses.filter(s => s.count > 0).forEach(s => {
+            lines.push(`• ${s.label}: *${s.count}*`);
+          });
+          lines.push('');
+        }
+
+        lines.push(`*Reported Issues (${m.issueRows.length}):*`);
+        if (!m.issueRows.length) {
+          lines.push('• No open issues.');
+        } else {
+          m.issueRows.forEach((r, i) => {
+            const remark = (r.issue && r.issue.trim()) ? r.issue : 'Have Issue (no remark)';
+            lines.push(`${i + 1}. *${r.agent || 'Agent'}* — ${r.student || 'Student'}${r.university ? ' (' + r.university + ')' : ''}: ${remark}`);
+          });
+        }
+        return lines.join('\n');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toastEl');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+      }
+
+      function bindEvents() {
+        // Drawer Open/Close + Edge Swipe
+        document.getElementById('btnOpenDrawer').addEventListener('click', openDrawer);
+        document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
+        document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+        document.addEventListener('touchstart', e => {
+          if (e.touches.length !== 1) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        document.addEventListener('touchend', e => {
+          if (e.changedTouches.length !== 1) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+          if (dy > 60) return;
+          if (touchStartX < 34 && dx > 55) openDrawer();
+          if (document.getElementById('sideDrawer').classList.contains('open') && dx < -55) closeDrawer();
+        }, { passive: true });
+
+        // Brand tap -> Home
+        document.getElementById('brandHomeTap').addEventListener('click', () => switchTab('viewUpdates'));
+
+        // Bottom Dock navigation
+        document.querySelectorAll('.dock-btn[data-tab]').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+        });
+        document.getElementById('btnDockExport').addEventListener('click', openExportModal);
+
+        // Drawer navigation
+        document.querySelectorAll('.drawer-nav-item[data-drawer-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            closeDrawer();
+            switchTab(btn.getAttribute('data-drawer-tab'));
+          });
+        });
+        document.getElementById('btnDrawerExport').addEventListener('click', () => {
+          closeDrawer();
+          openExportModal();
+        });
+        document.getElementById('btnDrawerWhatsApp').addEventListener('click', () => {
+          closeDrawer();
+          copyTextSafe(buildWhatsAppReport(false), 'WhatsApp Daily Report copied');
+        });
+        document.getElementById('btnDrawerDarkToggle').addEventListener('click', () => {
+          state.darkMode = !state.darkMode;
+          savePrefs();
+          applyAppearance();
+        });
+        document.getElementById('drawerQuickStatuses').addEventListener('click', e => {
+          const btn = e.target.closest('[data-drawer-status]');
+          if (!btn) return;
+          const label = btn.getAttribute('data-drawer-status');
+          closeDrawer();
+          const found = computeMetrics().sortedStatuses.find(s => s.label === label);
+          if (found) openRowsModal(found.label, found.rows);
+        });
+
+        // Header Buttons
+        document.getElementById('btnSyncNow').addEventListener('click', () => syncFromGoogleSheet(true));
+        document.getElementById('btnHeaderExport').addEventListener('click', openExportModal);
+
+        // Date Picker & Latest Button
+        document.getElementById('datePickerInput').addEventListener('change', e => {
+          if (e.target.value) {
+            state.selectedDateIso = e.target.value;
+            renderAll();
+          }
+        });
+        document.getElementById('btnLatestDate').addEventListener('click', () => {
+          const latest = computeMetrics().latestDateIso;
+          if (latest) {
+            state.selectedDateIso = latest;
+            renderAll();
+            showToast(`Jumped to latest entry date (${formatHumanDate(latest)})`);
+          } else {
+            showToast('No dated entries found');
+          }
+        });
+
+        // KPI Card Taps
+        document.getElementById('kpiNewCard').addEventListener('click', () => {
+          const m = computeMetrics();
+          openRowsModal(`New Entries (${formatHumanDate(state.selectedDateIso)})`, m.newFileRows);
+        });
+        document.getElementById('kpiTotalCard').addEventListener('click', () => switchTab('viewFiles'));
+        document.getElementById('kpiIssueCard').addEventListener('click', () => switchTab('viewIssues'));
+
+        // Quick Actions
+        document.getElementById('qaExportImg').addEventListener('click', openExportModal);
+        document.getElementById('qaCopyWhatsApp').addEventListener('click', () => {
+          copyTextSafe(buildWhatsAppReport(false), 'WhatsApp Daily Report copied');
+        });
+        document.getElementById('qaOpenIssues').addEventListener('click', () => switchTab('viewIssues'));
+        document.getElementById('qaOpenFiles').addEventListener('click', () => switchTab('viewFiles'));
+
+        // Status Card Click -> Modal
+        document.getElementById('statusListContainer').addEventListener('click', e => {
+          const card = e.target.closest('.status-card');
+          if (!card) return;
+          const label = card.getAttribute('data-status');
+          const found = computeMetrics().sortedStatuses.find(s => s.label === label);
+          if (found) openRowsModal(found.label, found.rows);
+        });
+
+        // Files Search, Search-By & Filter Chips + Group Drill-Down + Student Name Box Click
+        document.getElementById('fileSearchBy').addEventListener('change', e => {
+          state.fileSearchBy = e.target.value;
+          state.fileSelectedGroup = null;
+          state.fileSearch = '';
+          document.getElementById('fileSearchInput').value = '';
+          renderFilesTab(computeMetrics());
+        });
+        document.getElementById('fileSearchInput').addEventListener('input', e => {
+          state.fileSearch = e.target.value;
+          renderFilesTab(computeMetrics());
+        });
+        document.getElementById('fileFilterChips').addEventListener('click', e => {
+          const btn = e.target.closest('[data-file-filter]');
+          if (!btn) return;
+          state.fileFilter = btn.getAttribute('data-file-filter');
+          renderFilesTab(computeMetrics());
+        });
+        document.getElementById('allFilesList').addEventListener('click', e => {
+          const copyBtn = e.target.closest('#btnCopyGroupFiles');
+          if (copyBtn) {
+            if (!state.lastRenderedFiles.length) return;
+            const text = buildFilesListCopyText(state.lastRenderedGroupTitle || 'Student Files', state.lastRenderedFiles);
+            copyTextSafe(text, `Copied ${state.lastRenderedFiles.length} file details!`);
+            return;
+          }
+          const backBtn = e.target.closest('#btnBackToGroups');
+          if (backBtn) {
+            state.fileSelectedGroup = null;
+            state.fileSearch = '';
+            document.getElementById('fileSearchInput').value = '';
+            renderFilesTab(computeMetrics());
+            return;
+          }
+          const grp = e.target.closest('.group-box');
+          if (grp) {
+            state.fileSelectedGroup = grp.getAttribute('data-group-value');
+            state.fileSearch = '';
+            document.getElementById('fileSearchInput').value = '';
+            renderFilesTab(computeMetrics());
+            return;
+          }
+          const box = e.target.closest('.student-name-box');
+          if (!box) return;
+          openStudentDetailModal(box.getAttribute('data-student-key'), false);
+        });
+
+        // Issues Search & Copy
+        document.getElementById('issueSearchInput').addEventListener('input', e => {
+          state.issueSearch = e.target.value;
+          renderAll();
+        });
+        document.getElementById('btnCopyIssuesText').addEventListener('click', () => {
+          copyTextSafe(buildWhatsAppReport(true), 'Issues summary copied');
+        });
+        document.getElementById('btnCopyFullWa').addEventListener('click', () => {
+          copyTextSafe(buildWhatsAppReport(false), 'Full WhatsApp report copied');
+        });
+
+        // Settings Controls
+        document.getElementById('toggleDarkMode').addEventListener('change', e => {
+          state.darkMode = e.target.checked;
+          savePrefs();
+          applyAppearance();
+        });
+        document.getElementById('toggleCompactMode').addEventListener('change', e => {
+          state.compactMode = e.target.checked;
+          savePrefs();
+          applyAppearance();
+        });
+        document.getElementById('toggleZeroInImage').addEventListener('change', e => {
+          state.includeZeroInImage = e.target.checked;
+          savePrefs();
+        });
+        document.getElementById('selectFontFamily').addEventListener('change', e => {
+          state.fontFamily = e.target.value;
+          savePrefs();
+          applyAppearance();
+          showToast(`Font changed to ${state.fontFamily}`);
+        });
+        document.getElementById('toggleAutoSync').addEventListener('change', e => {
+          state.autoSync = e.target.checked;
+          savePrefs();
+          restartPollTimer();
+        });
+        document.getElementById('selectSyncInterval').addEventListener('change', e => {
+          state.syncIntervalMs = Number(e.target.value) || 30000;
+          savePrefs();
+          restartPollTimer();
+        });
+        document.getElementById('btnSaveSheetConfig').addEventListener('click', () => {
+          const rawUrl = document.getElementById('inputSheetUrl').value;
+          const tab = document.getElementById('inputSheetTab').value.trim() || 'Sheet1';
+          const scriptUrl = document.getElementById('inputAppsScriptUrl').value.trim();
+          state.sheetId = extractSheetId(rawUrl);
+          state.sheetTab = tab;
+          state.appsScriptUrl = scriptUrl;
+          document.getElementById('inputSheetUrl').value = `https://docs.google.com/spreadsheets/d/${state.sheetId}/edit?usp=sharing`;
+          savePrefs();
+          syncFromGoogleSheet(true);
+        });
+
+        document.getElementById('btnCopyAppsScript').addEventListener('click', () => {
+          const scriptCode = `function doPost(e) {
+  var data = JSON.parse(e.postData.contents);
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(data.sheetTab || 'Sheet1');
+  var values = sheet.getDataRange().getValues();
+  var targetRow = -1;
+  for (var i = 0; i < values.length; i++) {
+    if ((data.code && String(values[i][4]).trim() === data.code) ||
+        (data.no && String(values[i][0]).trim() === data.no)) {
+      targetRow = i + 1;
+      break;
+    }
+  }
+  if (targetRow === -1 && data.sheetRow) targetRow = Number(data.sheetRow);
+  if (targetRow > 0) {
+    sheet.getRange(targetRow, 2).setValue(data.date);
+    sheet.getRange(targetRow, 3).setValue(data.agent);
+    sheet.getRange(targetRow, 4).setValue(data.student);
+    sheet.getRange(targetRow, 5).setValue(data.code);
+    sheet.getRange(targetRow, 6).setValue(data.university);
+    sheet.getRange(targetRow, 7).setValue(data.programme);
+    sheet.getRange(targetRow, 11).setValue(data.update);
+    sheet.getRange(targetRow, 12).setValue(data.referTo);
+    sheet.getRange(targetRow, 13).setValue(data.issue);
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, row: targetRow }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+          copyTextSafe(scriptCode, 'Apps Script copied! Paste in Extensions > Apps Script & Deploy as Web App');
+        });
+
+        // Modals
+        document.getElementById('btnCloseDetailModal').addEventListener('click', () => {
+          document.getElementById('detailModal').classList.remove('open');
+        });
+        document.getElementById('detailModal').addEventListener('click', e => {
+          if (e.target.id === 'detailModal') e.target.classList.remove('open');
+        });
+
+        document.getElementById('btnCloseExportModal').addEventListener('click', () => {
+          document.getElementById('exportModal').classList.remove('open');
+        });
+        document.getElementById('exportModal').addEventListener('click', e => {
+          if (e.target.id === 'exportModal') e.target.classList.remove('open');
+        });
+
+        document.getElementById('btnOpenFullScreen').addEventListener('click', openFullScreenView);
+        document.getElementById('btnCloseFs').addEventListener('click', e => {
+          e.stopPropagation();
+          closeFullScreenView();
+        });
+        document.getElementById('btnFsToggleZero').addEventListener('click', e => {
+          e.stopPropagation();
+          fsShowAllStatuses = !fsShowAllStatuses;
+          renderFullScreenReport();
+          showFsControlsBriefly();
+        });
+        document.getElementById('fsOverlay').addEventListener('click', () => {
+          const ctrl = document.getElementById('fsControls');
+          if (ctrl.classList.contains('faded')) {
+            showFsControlsBriefly();
+          } else {
+            clearTimeout(fsHideTimer);
+            ctrl.classList.add('faded');
+          }
+        });
+        window.addEventListener('resize', () => {
+          if (document.getElementById('fsOverlay').classList.contains('open')) {
+            fitFullScreenCard();
+          }
+        });
+
+        document.getElementById('btnSharePng').addEventListener('click', shareCurrentPng);
+        document.getElementById('btnCopyPng').addEventListener('click', copyCurrentPng);
+        document.getElementById('btnDownloadPng').addEventListener('click', downloadCurrentPng);
+      }
+
+      function init() {
+        loadPrefs();
+        document.getElementById('inputSheetUrl').value = `https://docs.google.com/spreadsheets/d/${state.sheetId}/edit?usp=sharing`;
+        document.getElementById('inputSheetTab').value = state.sheetTab;
+        document.getElementById('inputAppsScriptUrl').value = state.appsScriptUrl || '';
+        state.rows = applyLocalEditsToRows(state.rows);
+        applyAppearance();
+        bindEvents();
+        renderAll();
+        syncFromGoogleSheet(false);
+        restartPollTimer();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
